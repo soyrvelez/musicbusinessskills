@@ -1,17 +1,26 @@
 # Local agent context — NEVER commit these
 .agents/
 
-# Generated assets
-assets/generated/
+# Generated assets and all local-only output (keep .gitkeep to preserve dir)
+assets/*
+!assets/.gitkeep
 
-# Node
+# Node — this is a skill library, not an npm package; lockfiles add noise
+package.json
+package-lock.json
 node_modules/
 .npm/
 *.log
 npm-debug.log*
 
-# macOS
+# Credential patterns (belt + suspenders)
+*.pem
+*.key
+*.secret
+
+# macOS and Windows
 .DS_Store
+Thumbs.db
 .AppleDouble
 .LSOverride
 Icon
@@ -23,6 +32,7 @@ Icon
 .env
 .env.local
 .env.*.local
+!.env.example
 
 # Editor
 .vscode/

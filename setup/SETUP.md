@@ -241,6 +241,48 @@ Run quarterly planning for Q[X]
 
 ---
 
+## Credential Security
+
+**What is gitignored (never committed):**
+
+| Path | What it contains |
+|------|-----------------|
+| `.agents/` | Your context files, API tokens, artist profiles |
+| `assets/` | Generated images, Figma captures, local exports |
+| `package.json`, `package-lock.json` | Local tool dependencies (Puppeteer etc.) |
+| `.env` | Environment variable overrides |
+| `*.pem`, `*.key`, `*.secret` | Private keys and secrets |
+
+**How to rotate a compromised key:**
+1. Revoke immediately in the provider console (Gemini, Replicate, Airtable, etc.)
+2. Generate a new key from the provider
+3. Update the value in `.agents/integrations-config.md`
+4. Update the MCP server config if the key is passed as an env var (e.g., re-run `claude mcp add mcp-image ...`)
+5. Never use `git stash`, `git add -A`, or `git commit -am` without verifying what's staged
+
+**Environment variable pattern:**
+Use `.env.example` as a template — it shows which variables are needed without revealing values. Copy it:
+```bash
+cp .env.example .env
+# Then fill in your actual values in .env
+```
+
+**Never sync `.agents/` to unencrypted cloud storage.**
+If you use iCloud, Dropbox, or Google Drive, ensure `.agents/` is excluded from sync or the folder is encrypted at rest.
+
+**Pre-push hook:**
+A git pre-push hook is installed at `.git/hooks/pre-push`. It blocks pushes that contain:
+- Any `.agents/` file paths
+- Common credential patterns (Google API keys, GitHub tokens, Replicate tokens, etc.)
+
+The hook is local-only (not committed). After a fresh clone, install it:
+```bash
+cp .git/hooks/pre-push.example .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+```
+*(Or re-run the environment-setup skill which installs it automatically.)*
+
+---
+
 ## Troubleshooting
 
 **MCP server not connected:**
