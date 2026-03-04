@@ -38,19 +38,43 @@ Read `.agents/chartmetric-config.md` — Chartmetric artist IDs, refresh token.
 - Source of streams (editorial, algorithmic, listener playlists, artist playlists)
 
 **How to access:**
-- Spotify for Artists web dashboard or mobile app
+- Spotify for Artists web dashboard (artists.spotify.com) or mobile app
 - Data is delayed 2 days — pull mid-week for prior week data
 - Export: CSV download available for track-level streams
 
+**Step-by-step CSV export:**
+1. Log into artists.spotify.com
+2. Go to **Music** → select the release (or individual track)
+3. On the track page: click **"See all streams"** (top right of streams chart)
+4. Click **"Export data"** (downloads as .csv)
+5. Key columns: `date`, `streams`, `listeners`, `saves`, `streams_from_editorial_playlists`, `streams_from_algorithmic_playlists`, `streams_from_listeners_own_playlists`
+
+**Calculating save rate from CSV:**
+- Open CSV in a spreadsheet
+- Add column: `save_rate` = `saves` ÷ `streams` × 100
+- Average save_rate over the last 28 days = current engagement health
+
 **What to log to Airtable:**
 - Roster table: `monthly_listeners`, `spotify_followers`
-- Releases table: `streams_7d`, `streams_28d` per active release
+- Releases table: `streams_7d`, `streams_28d`, `save_rate` per active release
 
-### Priority 2: Chartmetric API (Weekly)
+### Priority 2: Chartmetric (Weekly)
 
-Chartmetric provides the richest third-party streaming and playlist data. See chartmetric-queries skill for full API reference.
+Chartmetric provides third-party streaming and playlist data. Access via API (if token available) or browser.
 
-**Key data to pull weekly:**
+**Check `.agents/chartmetric-config.md` for a `refresh_token`:
+- If present → use API Mode (see chartmetric-queries skill for full patterns)
+- If absent → use Browser Mode at app.chartmetric.com
+
+**Browser Mode — weekly pull steps:**
+
+1. Open app.chartmetric.com → search for artist
+2. **Streaming tab → Spotify:** note monthly listeners and trend direction; screenshot if needed
+3. **Playlists tab:** filter by Spotify + date range = last 7 days — any new adds or removals?
+4. **Tracks tab → active release:** note playlist count and top playlist name/followers
+5. Repeat for each active artist
+
+**API Mode — key queries:**
 
 1. **Artist stats** (per artist):
    ```
@@ -58,20 +82,10 @@ Chartmetric provides the richest third-party streaming and playlist data. See ch
    Fields: followers, monthly_listeners, popularity
    ```
 
-2. **Track chart history** (per active release):
-   ```
-   GET /track/{id}/charts/spotify
-   ```
-
-3. **Playlist positions** (per active release):
+2. **Playlist positions** (per active release):
    ```
    GET /track/{id}/playlists/spotify
    Fields: playlist_name, followers, position, date_added
-   ```
-
-4. **Store rank** (if charting):
-   ```
-   GET /artist/{id}/ranking/itunes_albums
    ```
 
 **Log to Airtable:**

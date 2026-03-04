@@ -178,6 +178,45 @@ Date       | Day  | City            | Venue (TBD/confirmed) | Cap  | Status
 
 ---
 
+## Booking Platforms and Tools
+
+### Venue Discovery Platforms
+
+| Platform | Best For | Coverage |
+|---------|---------|----------|
+| **Prex Live** (prexlive.com) | Mexico and LATAM venue database | Mexico priority — CDMX, GDL, MTY, regional cities |
+| **Songkick** (songkick.com) | US/Canada/Europe venue listings + show history | Shows which artists played what venues; useful for sizing |
+| **Bandsintown** (bandsintown.com) | Show promotion platform; venue search | Also drives fan discovery for shows |
+| **IndieOnTheMove** (indieonthemove.com) | US independent touring; venue + contact database | Best for US club circuit; includes booker contacts |
+| **Gigwell** (gigwell.com) | Agent/management workflow tool | Routing, contracting, advancing — subscription required |
+| **Oooh.events** | Mexico and LATAM show listings | Cross-reference for competitive shows and timing conflicts |
+
+### Mexico-Specific Routing
+
+**The CDMX hub rule:** Most Mexico tours radiate out from Mexico City. Confirm CDMX first, then build outward.
+
+**Mexico market tiers:**
+- **Tier 1 anchors:** CDMX, Guadalajara, Monterrey — always the spine of a Mexico tour
+- **Tier 2 expansion:** Puebla, Querétaro, Tijuana, Mexicali — add to fill regional routing
+- **Tier 3 development:** San Luis Potosí, Morelia, León, Mérida — emerging for indie and regional acts
+
+**Drive times from CDMX:**
+- CDMX → Puebla: 2h (same-day double viable)
+- CDMX → Querétaro: 2.5h (same-day double viable)
+- CDMX → Morelia: 3.5h (manageable drive day)
+- CDMX → Guadalajara: 5h (full drive day — arrive, load-in, show)
+- CDMX → Monterrey: 9h (fly or overnight bus + rest day)
+- CDMX → Tijuana: fly only (3,000km)
+
+**Mexico promoter channels:**
+- OCESA / Live Nation Mexico: major venues (Auditorio Nacional, Pepsi Center)
+- Zigzag Concerts: indie/alternative
+- Marfil Shows: regional Mexican
+- Local independent promoters: Prex Live listings show promoter names by city
+- Load mexico.md from market-localization for full promoter landscape
+
+---
+
 ## Working With Agents
 
 If the artist has a booking agent:

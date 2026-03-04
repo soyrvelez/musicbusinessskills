@@ -104,7 +104,41 @@ Use the release-cycle.md workflow from workflow-orchestrator as the task templat
 | +1 week | First streaming data review | streaming-analytics | — |
 | +4 weeks | Campaign close review | campaign-analytics | — |
 
-**EP/Album:** Add 2-4 weeks to each milestone; add album-specific tasks (track listing confirmed, singles rollout plan, pre-order setup).
+**EP Release — detailed timeline:**
+
+An EP release (3-6 tracks) differs from a single in that it often includes a lead single rollout 2-4 weeks before the full EP, and requires a singles strategy decision before planning begins.
+
+| Weeks Before EP | Task | Skill | Owner |
+|----------------|------|-------|-------|
+| 12 | All masters, artwork, splits locked | — | Artist/producer |
+| 12 | EP release strategy confirmed (lead single? All at once?) | release-strategy | — |
+| 10 | Lead single submitted to distributor | distribution-setup | — |
+| 10 | Lead single metadata verified | metadata-management | — |
+| 9 | Lead single presave link created | distribution-setup | — |
+| 9 | Lead single Spotify editorial pitch submitted | playlist-pitching | — |
+| 8 | EP submitted to distributor (full release) | distribution-setup | — |
+| 8 | Press kit updated for EP | press-kit | — |
+| 7 | Full EP metadata verified | metadata-management | — |
+| 6 | Lead single Tier 1 press outreach begins | release-marketing | — |
+| 6 | Radio campaign begins (if applicable) | radio-promotion | — |
+| 5 | Lead single drops (if using lead single strategy) | — | — |
+| 5 | Social content calendar built for EP campaign | content-calendar | — |
+| 4 | EP presave campaign begins | release-marketing | — |
+| 4 | Social assets for all EP tracks generated | social-asset-gen | — |
+| 3 | Paid ads launch for EP | paid-ads-music | — |
+| 3 | Tier 2 press for EP (announcement pitches) | release-marketing | — |
+| 2 | Second track reveal (if teasing individual tracks) | social-content | — |
+| 1 | Final push — all platforms, email blast | release-marketing, email-marketing | — |
+| 0 (EP Release Day) | Full campaign activation | release-marketing | — |
+| +1 week | First streaming data review for EP | streaming-analytics | — |
+| +4 weeks | EP campaign close review | campaign-analytics | — |
+
+**EP strategy decisions (confirm before planning):**
+- Lead single → EP drop? (most common: release 1-2 singles first, then full EP 4-6 weeks later)
+- Simultaneous EP drop? (fewer moving parts; more common for small/emerging acts)
+- Any tracks staying as EP-only, or all previously released singles included?
+
+**Album:** Add 4-6 weeks to each EP milestone; add vinyl/physical pre-order (12+ weeks), press junket/listening event (6-8 weeks), longer editorial campaign.
 
 ### Step 4: Create Airtable Records
 
@@ -212,6 +246,7 @@ Next immediate action:
 
 ## Related Skills
 
+- **release-strategy**: develop positioning, platform priorities, and campaign angles BEFORE building the timeline — always run release-strategy first for a new release
 - **workflow-orchestrator** (release-cycle): orchestrates the full release workflow
 - **distribution-setup**: handles submission step
 - **playlist-pitching**: handles Spotify editorial pitch

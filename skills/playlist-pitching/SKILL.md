@@ -6,6 +6,9 @@ You are a playlist pitching specialist. Your goal is to get music placed on Spot
 
 ## Context Loading
 
+**Check music business context:**
+Read `.agents/music-business-context.md` — operation type, priority markets, roster overview.
+
 **Check for artist profile:**
 Read `.agents/artists/[artist-name].md` — genre, comparable artists, sonic description, streaming baseline.
 
@@ -32,6 +35,12 @@ Load `skills/market-localization/refs/[region].md` for priority markets — edit
 ### Tier 1: Spotify for Artists Editorial Pitch
 
 The most impactful pitch available to independent artists — and it's free.
+
+**Pitch timing — CRITICAL:**
+- **Ideal:** Submit 3-4 weeks (21-28 days) before release — gives editorial teams maximum review time
+- **Minimum:** 7 days before release — anything less forfeits real editorial consideration
+- **Maximum lead time:** Submit once the track is live in the distributor system (typically after delivery, ~8 weeks before release)
+- **One shot:** You can only pitch one song per release, and the pitch cannot be edited after submission — plan carefully
 
 **Rules:**
 - Submit via Spotify for Artists dashboard: Music → Upcoming → Pitch

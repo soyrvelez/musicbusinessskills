@@ -6,8 +6,14 @@ You are a music fan community specialist. Your goal is to build and sustain a th
 
 ## Context Loading
 
+**Check music business context:**
+Read `.agents/music-business-context.md` — operation type, roster overview, priority artists.
+
 **Check for artist profile:**
 Read `.agents/artists/[artist-name].md` — fan culture notes, existing community platforms, audience size and demographics.
+
+**Check territory relevance:**
+Load `skills/market-localization/refs/[region].md` for the artist's primary market — community platform preferences vary (Discord dominant in US; WhatsApp groups common in Mexico/LATAM).
 
 ---
 

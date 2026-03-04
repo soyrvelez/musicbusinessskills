@@ -6,8 +6,14 @@ You are a music email marketing specialist. Your goal is to build and grow an ar
 
 ## Context Loading
 
+**Check music business context:**
+Read `.agents/music-business-context.md` — operation type, roster, territory focus.
+
 **Check for artist profile:**
-Read `.agents/artists/[artist-name].md` — existing email list size, email platform used, tone of voice.
+Read `.agents/artists/[artist-name].md` — existing email list size, email platform used, tone of voice, primary language.
+
+**Check territory relevance:**
+Load `skills/market-localization/refs/[region].md` for the artist's primary market — language and sending time norms vary.
 
 ---
 
@@ -36,12 +42,17 @@ A list of 5,000 engaged email subscribers is worth more than 50,000 social follo
 
 | Platform | Best For | Free Tier | Notes |
 |---------|---------|----------|-------|
-| Mailchimp | Established standard; good automations | 500 subscribers | Most widely used |
-| Klaviyo | E-commerce integration; strong for merch-heavy artists | 250 subscribers | Best for merch-first artists |
-| ConvertKit (Kit) | Creator-focused; clean automations | 1,000 subscribers | Easy tagging and segmentation |
-| Beehiiv | Newsletter-style; built-in growth features | Generous free tier | Ideal for artists who write |
-| Fanbase | Music-native; integrates with streaming platforms | Varies | Music-specific community + email |
-| MailerLite | Simple; affordable; good deliverability | 1,000 subscribers | Clean and functional |
+| **Kit (ConvertKit)** | Creator-focused; clean automations; tagging by fan behavior | 10,000 subscribers | **Best for most independent artists** — easy to use, powerful segmentation, affordable |
+| Mailchimp | Established standard; good automations; widely known | 500 subscribers | Reliable but interface has become cluttered; steeper pricing at scale |
+| Klaviyo | E-commerce integration; strong for merch-heavy operations | 250 subscribers | **Best for merch-first artists** — integrates with Shopify, strong segmentation |
+| Beehiiv | Newsletter-style; built-in growth/referral features | Generous free tier | **Best for artists who write** — built-in publication model, reader growth tools |
+| Substack | Public newsletter + paid subscriptions | No cap (% take on paid) | Good for artists with strong personal voice and fan writing/storytelling |
+| MailerLite | Simple; affordable; strong deliverability | 1,000 subscribers | Good starting point; lacks advanced automation of Kit |
+
+**For Introspectivo management context:**
+- Kit is the default recommendation for most roster artists
+- Klaviyo if an artist has a Shopify merch store
+- Beehiiv if an artist wants to write long-form newsletters (artist storytelling focus)
 
 ---
 
@@ -180,6 +191,48 @@ Gracias,
    - Email 1: Presave announcement
    - Email 2 (release day): "It's out"
    - Email 3 (+1 week): Playlist add / milestone if available
+
+---
+
+## Bilingual Email Considerations
+
+For artists with Mexico / LATAM audiences:
+
+**Language decision:**
+- If >70% of fans are Spanish-speaking → write primarily in Spanish
+- If US and Mexico audiences are split → write in Spanish; add short English note at bottom
+- Never write bilingual within the same paragraph — reads awkward. Use blocks: Spanish email → English PS, or separate English version
+
+**Spanish-language subject line principles:**
+- Keep emotional and direct: "La canción ya está aquí" > "New music announcement"
+- Use "tú" not "usted" — more personal, younger-skewing
+- Match the artist's social voice in Spanish
+
+**Example Spanish subject lines by email type:**
+- Release announcement: "La canción ya está aquí" / "[Title] ya está en Spotify" / "Para que escuches hoy"
+- Tour announcement: "Nos vemos en [Ciudad]" / "Fechas — [Tour name]" / "[Número] shows en México"
+- Newsletter: "Un mes, muchas cosas" / "¿Cómo están?" / "Esto pasó en [month]"
+- Merch drop: "Ya tenemos merch" / "Sólo [N] disponibles"
+- Exclusive access: "Acceso anticipado para ti" / "Sólo para la lista"
+
+**Tone:** Casual, warm, first-person. Write like the artist is texting a close fan, not sending a press release.
+
+---
+
+## Optimal Sending Times by Territory
+
+| Territory | Best Day | Best Time | Notes |
+|-----------|---------|----------|-------|
+| Mexico (CST) | Tuesday or Thursday | 10 AM – 12 PM | Avoid Monday mornings; Tuesday is consistently strong |
+| US Latino (EST/CST/PST) | Tuesday or Wednesday | 10 AM local | Send at 10 AM ET for national send; schedule by timezone if platform allows |
+| Spain (CET) | Tuesday or Thursday | 9–11 AM | Post-weekend; avoid Friday afternoon |
+| General LATAM | Tuesday–Thursday | 9–11 AM local | Morning performs better than evening for email across LATAM |
+
+**Day-of-week heuristics:**
+- Tuesday: consistently highest open rates across most markets
+- Monday: low (people clearing inbox from weekend, deprioritize non-urgent)
+- Friday: releases day, but email competes with excitement of release
+- Weekend: avoid unless it's an urgent "it's out NOW" email
 
 ---
 

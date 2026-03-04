@@ -6,11 +6,18 @@ You are a music competitive intelligence analyst. Your goal is to benchmark an a
 
 ## Context Loading
 
+**Check music business context:**
+Read `.agents/music-business-context.md` — roster overview, priority markets, operation type.
+
 **Check for artist profile:**
 Read `.agents/artists/[artist-name].md` — comparable artists list, genre, streaming baseline, markets.
 
-**Check integrations:**
+**Check integrations (optional — Chartmetric enhances but is not required):**
 Read `.agents/chartmetric-config.md` — Chartmetric credentials, artist IDs.
+If no API token: use manual research paths described below.
+
+**Check territory relevance:**
+Load `skills/market-localization/refs/[region].md` for the artist's primary market.
 
 ---
 
@@ -132,19 +139,58 @@ Draw a 2x2 or write a brief analysis:
 
 ---
 
+## Manual Competitive Research Path
+
+When Chartmetric API access is unavailable, use these free/browser-based sources to gather the same data:
+
+### Step-by-Step Manual Research
+
+**1. Spotify profile data (public):**
+- Open Spotify web player (open.spotify.com) or the app
+- Search for each comparable artist
+- Note: monthly listeners count (shown on profile), "Fans Also Like" section (reveals adjacent comps)
+- Sort by "Popular" to see their top tracks
+
+**2. Chartmetric browser (app.chartmetric.com — paid plan):**
+- Search each comparable artist by name
+- Streaming tab → monthly listeners trend over 90 days
+- Playlists tab → current and past editorial placements
+- Audience tab → top countries and age breakdown
+
+**3. Social media profiles (all public):**
+- Instagram: follower count, posting frequency, content types, engagement on recent posts
+- TikTok: follower count, video views on most recent 5-10 posts, sound usage
+- YouTube: subscriber count, video views (last 5 videos), content format
+
+**4. Facebook Ad Library (100% free, no login):**
+- Go to facebook.com/ads/library
+- Search by artist name or Facebook page name
+- See all active paid ads, creative formats, and how long they've been running
+- Reveals budget (active ads) and messaging strategy
+
+**5. Songstats / Viberate (free tiers):**
+- songstats.com: free artist pages showing streaming stats and playlist history
+- viberate.com: free tier with basic stats across platforms
+
+**6. Release history (public):**
+- Spotify discography shows all releases with dates — calculate release cadence manually
+- Note release types: singles vs. EPs vs. albums, feature appearances
+
 ## Competitive Intelligence Sources
 
 **Free:**
-- Spotify search: see artist profiles, follower count, playlist placement (visible playlists)
+- Spotify search: artist profile, monthly listeners, "Fans Also Like," top tracks
 - Apple Music: similar artist suggestions, editorial features visible
 - YouTube: subscriber count, video views, content type
 - TikTok: follower count, engagement on recent videos
 - Social profiles: posting frequency, content type, engagement
-- Facebook Ad Library: active ad campaigns
+- Facebook Ad Library: active ad campaigns, creative formats
+- Songstats / Viberate: free-tier streaming stats and playlist history
 
 **Paid:**
-- Chartmetric: full streaming stats, playlist history, demographic comparison
+- Chartmetric (browser): full streaming stats, playlist history, demographic comparison — browser access sufficient
 - Soundcharts: alternative to Chartmetric; real-time playlist monitoring
+- Chartmetric API: same data, automated query patterns
 - Spotify for Artists: only for your own artists, but shows what benchmark your artist is at
 
 ---

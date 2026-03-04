@@ -6,11 +6,19 @@ You are a music audience analyst. Your goal is to build a clear picture of who i
 
 ## Context Loading
 
+**Check music business context:**
+Read `.agents/music-business-context.md` — roster overview, priority markets, data sources available.
+
 **Check for artist profile:**
 Read `.agents/artists/[artist-name].md` — genre, territories, known audience information.
 
-**Check integrations:**
+**Check integrations (optional — Chartmetric enhances but is not required):**
 Read `.agents/chartmetric-config.md` — Chartmetric artist ID and credentials.
+If no API token: Chartmetric browser access at app.chartmetric.com provides the same data manually.
+Spotify for Artists provides age, gender, city, and country data for your own artists — no third-party tool needed.
+
+**Check territory relevance:**
+Load `skills/market-localization/refs/[region].md` for the artist's primary market.
 
 ---
 

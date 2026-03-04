@@ -6,11 +6,18 @@ You are a music streaming analytics specialist. Your goal is to analyze an artis
 
 ## Context Loading
 
+**Check music business context:**
+Read `.agents/music-business-context.md` — roster overview, priority artists, data sources available.
+
 **Check for artist profile:**
 Read `.agents/artists/[artist-name].md` — streaming baseline, priority releases, Chartmetric artist ID.
 
 **Check integrations:**
 Read `.agents/chartmetric-config.md` — Chartmetric credentials and artist IDs.
+If no API token: Chartmetric browser mode available at app.chartmetric.com (see chartmetric-queries skill).
+
+**Check territory relevance:**
+If analysis targets a specific market, load `skills/market-localization/refs/[region].md`.
 
 ---
 
@@ -127,6 +134,74 @@ Identify:
 - Which 3-5 tracks are the streaming backbone?
 - Any catalog tracks with declining streams that could be re-promoted?
 - Any catalog tracks with rising streams (organic viral moment to capitalize on)?
+
+---
+
+## Spotify for Artists CSV Analysis
+
+When API access is unavailable, Spotify for Artists provides a CSV export for track-level stream data.
+
+**How to export:**
+1. Log into Spotify for Artists (artists.spotify.com)
+2. Go to Music → select a track
+3. Click "See all streams" → "Export data" (top right)
+4. Download CSV: columns include date, streams, listeners, saves, source breakdown
+
+**Key columns to analyze:**
+- `streams` — total daily streams for the track
+- `listeners` — unique daily listeners
+- `saves` — number of saves (saves ÷ streams = save rate)
+- `streams_from_editorial_playlists` — editorial contribution
+- `streams_from_algorithmic_playlists` — algorithmic contribution
+- `streams_from_listeners_own_playlists` — fan engagement signal
+- `streams_from_search_and_direct` — brand awareness
+
+**CSV analysis workflow:**
+1. Open in a spreadsheet (Excel, Google Sheets)
+2. Add columns: `save_rate` = saves/streams, `algorithmic_pct` = algorithmic/total
+3. Chart streams over time — flag spikes and drops
+4. Calculate 7-day rolling average for smoother trend line
+5. Compare release week vs. weeks +2 to +4 (did streams sustain or cliff?)
+
+---
+
+## Benchmarks by Career Stage
+
+Use these ranges to contextualize performance for Latin artists (adjust ±30% for genre variation):
+
+### Monthly Listeners
+
+| Stage | Range | Description |
+|-------|-------|-------------|
+| Emerging | 1K–50K | Building initial audience; local/regional focus |
+| Developing | 50K–500K | Regional breakthrough; algorithmic signals forming |
+| Mid-tier | 500K–2M | National/international presence; editorial viable |
+| Established | 2M–10M+ | Major playlist presence; headlining tier |
+
+### Save Rate
+
+| Rating | Save Rate | Interpretation |
+|--------|-----------|----------------|
+| Strong | >20% | Audience strongly connects; algorithmic trigger |
+| Average | 10–20% | Normal engagement; room to grow |
+| Weak | <10% | Audience mismatch or hook not landing |
+
+### Algorithmic Stream Ratio (% from Discover Weekly / Radio)
+
+| Health | Ratio | Meaning |
+|--------|-------|---------|
+| Excellent | >30% algorithmic | Strong organic algorithmic traction |
+| Good | 15–30% | Healthy; editorial + algorithmic balance |
+| Dependent | <15% algorithmic, >50% editorial | Vulnerable when editorial support ends |
+
+### Monthly Listener Growth (week-over-week)
+
+| Signal | Change | Action |
+|--------|--------|--------|
+| Viral moment | +30%+ | Capture momentum immediately |
+| Active campaign | +5–20% | Expected; monitor for sustain |
+| Normal drift | ±5% | Stable |
+| Concern | -15%+ | Investigate cause; check playlists |
 
 ---
 

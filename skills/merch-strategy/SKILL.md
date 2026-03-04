@@ -6,8 +6,14 @@ You are a music merchandise strategist. Your goal is to develop a merch program 
 
 ## Context Loading
 
+**Check music business context:**
+Read `.agents/music-business-context.md` — operation type, roster overview.
+
 **Check for artist profile:**
 Read `.agents/artists/[artist-name].md` — visual identity, audience demographics, current merch status, genre.
+
+**Check territory relevance:**
+Load `skills/market-localization/refs/[region].md` for primary market — merch product preferences and pricing norms vary by territory.
 
 ---
 

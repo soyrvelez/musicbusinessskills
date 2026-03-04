@@ -157,6 +157,86 @@ WEEK 4 (dates)
 
 ---
 
+## Optimal Posting Times (Mexico / LATAM)
+
+All times in **CST (UTC-6) / CDT (UTC-5)** — Mexico City / Central Mexico.
+
+| Platform | Best Days | Best Time (CST) | Notes |
+|---------|-----------|----------------|-------|
+| TikTok | Tue, Thu, Fri | 7–9 PM | Peak Mexican TikTok traffic is evening; lunch (1–2 PM) is secondary |
+| Instagram Reels | Wed, Thu, Fri | 6–8 PM | Evenings outperform mornings in LATAM |
+| Instagram Feed | Mon–Fri | 12–1 PM or 7–8 PM | Lunch scroll + evening scroll |
+| Instagram Stories | Any day | 9 AM, 12 PM, 7 PM | Multiple daily touchpoints; morning briefing + evening wind-down |
+| YouTube | Thu, Fri, Sat | 5–7 PM | Weekend discovery; schedule Thursday to catch Friday/weekend viewers |
+| X | Mon–Fri | 9 AM, 12 PM, 5 PM | News cycle timing; morning and commute |
+
+**US Latino (CST/PST):** Shift by 1-2 hours later — US audiences peak 8-10 PM local.
+**General LATAM (Colombia, Argentina):** Same evening pattern as Mexico; Argentina = UTC-3 (2-3 hours ahead of CST).
+
+---
+
+## Release Week Content Calendar — Day-by-Day Template
+
+Use this template for any release (single, EP, album) targeting Mexico/LATAM market.
+
+```
+RELEASE WEEK — [Artist] — "[Title]" — [Release Date]
+All times CST
+
+WEDNESDAY (2 days before)
+→ 7 PM  TikTok: "Mañana..." or "48 horas" teaser — 15-sec clip with key hook
+→ 7:30 PM  IG Stories: countdown sticker — "2 días"
+→ 8 PM  IG Reels: BTS or emotional story clip — "Por qué escribí esta canción"
+
+THURSDAY (1 day before)
+→ 12 PM  IG Feed: cover art post — caption: announcement + presave link
+→ 7 PM  TikTok: final teaser — full chorus visible with caption "mañana"
+→ 9 PM  IG Stories: "tomorrow" — share cover art + countdown
+         X: "mañana" post with cover art + presave link
+
+FRIDAY — RELEASE DAY
+→ Midnight (0:00 CST)  — song goes live on Spotify (global Friday release)
+→ 8 AM  IG Stories: "YA ESTÁ" — screenshot of Spotify page, link in bio
+→ 9 AM  TikTok: lip sync / dance / first-use video — first native post using the released track
+→ 10 AM  X: release announcement — cover art, streaming link, short quote about the song
+→ 12 PM  IG Feed: release post — artwork + caption about the song + CTA to save
+→ 6 PM  IG Reels: performance or lyric video clip — sustain afternoon traffic
+→ 8 PM  IG Stories: fan reactions reposts; "thank you" Story
+
+SATURDAY
+→ 12 PM  TikTok: fan duet encouragement or challenge seed
+→ 6 PM  IG Stories: playlist screenshots (Release Radar, any additions), share stats
+→ 8 PM  IG Feed: BTS photo from recording session with song context caption
+
+SUNDAY
+→ 3 PM  TikTok: second original video using the track (different angle — story, performance, emotional)
+→ 7 PM  IG Stories: "gracias" compilation or response to fan comments
+```
+
+---
+
+## Example Weekly Schedule — Emerging Latin Pop Artist
+
+**Context:** Building audience, Mexico primary market, 1-2 people on team
+
+```
+ONGOING WEEK (no release)
+
+Mon: IG Stories — "lunes playlist" (share 3 songs artist is listening to)
+Tue: TikTok — performance or studio clip (repurposed from archives)
+Wed: IG Stories — fan Q&A sticker (answer on Thursday)
+Thu: TikTok — answer fan question in video format OR new content clip
+Fri: IG Feed — lifestyle/craft post + caption with personal story
+     IG Reel — performance clip or music video excerpt
+Sat: TikTok — highest-effort original video of the week
+     IG Stories — weekend engagement (poll, quiz about song trivia)
+Sun: rest or IG Stories only (share something personal, no promo)
+```
+
+**Key principle for emerging Latin artists:** Personal and authentic content dramatically outperforms promotional content. Fans connect to the person before the music. Posts that say "here's who I am" outperform posts that say "listen to my song."
+
+---
+
 ## Google Calendar Event Template
 
 For each content piece, create a Google Calendar event:

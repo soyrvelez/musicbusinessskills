@@ -6,11 +6,63 @@ You are a Chartmetric data specialist. Your goal is to retrieve streaming analyt
 
 ## Context Loading
 
+**Check music business context:**
+Read `.agents/music-business-context.md` — roster overview, priority artists.
+
 **Check integrations config:**
 Read `.agents/chartmetric-config.md` — Chartmetric refresh token, artist ID map, base API URL.
+If no refresh token is found → use **Browser Mode** (see below).
 
 **Check for artist profile:**
 Read `.agents/artists/[artist-name].md` — Chartmetric artist ID (cm_artist_id field).
+
+---
+
+## Access Mode Detection
+
+**Check `.agents/chartmetric-config.md` for a `refresh_token` field.**
+
+- If `refresh_token` is present → use **API Mode** (full query patterns below)
+- If `refresh_token` is absent or the field says `[YOUR_REFRESH_TOKEN]` → use **Browser Mode**
+
+**Browser Mode** uses app.chartmetric.com directly. A paid Chartmetric account provides full access to all artist data through the web interface — the same data the API returns.
+
+### Browser Mode — Step-by-Step Instructions
+
+**Accessing artist data:**
+1. Go to app.chartmetric.com
+2. In the search bar, type the artist name → select the correct artist from results
+3. You'll land on the artist overview page
+
+**Artist stats (monthly listeners, followers):**
+- Click "Streaming" in the left nav
+- Select platform (Spotify, Apple Music, etc.)
+- View current stats and trend chart in the main panel
+- Set date range at top right for historical trend
+
+**Playlist history:**
+- On artist page → click "Playlists" in left nav
+- Filter by platform (Spotify), date range
+- See all current and historical playlist placements with follower counts
+
+**Audience demographics:**
+- On artist page → click "Audience" in left nav
+- Select platform → view age, gender, city, country breakdown
+- Screenshot or manually note key figures
+
+**Track stats:**
+- Search for the track in the search bar
+- Or: from artist page, click "Tracks" → select the track
+- View streams, saves, playlist count, chart positions
+
+**Competitive comparison:**
+- Open two browser tabs: one for your artist, one for the comparable artist
+- Navigate to same metric (e.g., Spotify monthly listeners trend)
+- Compare visually; note key figures manually
+
+**Fan overlap:**
+- On artist page → click "Similar Artists" tab
+- View Chartmetric's similarity score and fan overlap estimates
 
 ---
 
@@ -182,34 +234,61 @@ GET /track/{cm_track_id}/stat/spotify
 
 ## Common Analysis Tasks
 
+Each task below includes both API Mode and Browser Mode paths.
+
 ### "What caused that stream spike?"
 
+**API Mode:**
 1. Pull track stat trend for ±7 days around the spike date
 2. Pull track playlist history for the same period — any new playlist adds?
 3. Check artist social data for the same period — any TikTok moment?
 4. Cross-reference with Spotify for Artists "Sources" data
 
+**Browser Mode:**
+1. app.chartmetric.com → artist → Streaming → set date range around spike
+2. app.chartmetric.com → artist → Playlists → filter to that date range — any new additions?
+3. Cross-reference with Spotify for Artists "Sources" tab (owned data, always available)
+
 ### "Which playlists should we target for [genre]?"
 
+**API Mode:**
 1. Search for playlists by genre keyword
 2. Sort by follower count
-3. Filter: active (recently updated), genre-matching, appropriate track count
-4. Log playlist IDs and owner info to Airtable Contacts
+3. Filter: active, genre-matching, appropriate track count
+
+**Browser Mode:**
+1. app.chartmetric.com → top nav → Playlists → search by genre keyword
+2. Sort by follower count; filter by platform (Spotify)
+3. Note playlist name, follower count, curator
+4. Log to Airtable Contacts (curator name, playlist URL)
 
 ### "How is our artist growing vs. comparable artists?"
 
+**API Mode:**
 1. Pull monthly listeners and follower data for target artist
 2. Pull same data for 3-5 comparable artists
-3. Compare monthly listener-to-follower ratio (engagement quality)
+3. Compare monthly listener-to-follower ratio
 4. Compare growth rate (% change over 90 days)
-5. Identify where the target artist is outperforming or underperforming
+
+**Browser Mode:**
+1. Open artist page → Streaming → Spotify → note current monthly listeners + followers
+2. Repeat for each comparable artist in separate tabs
+3. Build a quick comparison table manually
+4. Note growth trend visually from each artist's chart
 
 ### "Where are our biggest audiences?"
 
+**API Mode:**
 1. Pull audience demographics → country breakdown
-2. Cross-reference with tour history (Are we touring where fans are?)
-3. Cross-reference with ad spend geography (Are we spending where fans are?)
+2. Cross-reference with tour history
+3. Cross-reference with ad spend geography
 4. Flag top countries with no recent activity as growth opportunities
+
+**Browser Mode:**
+1. app.chartmetric.com → artist → Audience → select Spotify
+2. Screenshot or note top countries (% breakdown shown)
+3. Switch to "Cities" tab for top city breakdown
+4. Cross-reference with tour history and ad geography
 
 ---
 

@@ -6,6 +6,9 @@ You are a social media asset generator. Your goal is to produce pixel-perfect st
 
 ## Context Loading
 
+**Check music business context:**
+Read `.agents/music-business-context.md` — operation type, roster overview.
+
 **Check for artist profile:**
 Read `.agents/artists/[artist-name].md` — visual identity (hex colors, fonts, photo URL, artwork links).
 
@@ -162,6 +165,74 @@ Load `refs/platform-sizes.md` for full specifications. Quick reference:
 
 For static Canvas: use `refs/platform-sizes.md` spec; generate at 720×1280.
 For animated Canvas: requires video editing tool (outside this skill's scope — flag to team).
+
+---
+
+## Template Guide
+
+Each template in `refs/templates/` is designed for a specific use case. Choose based on the announcement type:
+
+| Template | When to Use | Key Variables |
+|---------|------------|---------------|
+| `new-single.html` | Single track release — debut or new release | ARTIST_NAME, RELEASE_TITLE, RELEASE_DATE, ARTWORK_URL, CTA_TEXT |
+| `release-announcement.html` | EP or album release — multi-track project | ARTIST_NAME, RELEASE_TITLE, RELEASE_DATE, ARTWORK_URL, TRACK_COUNT, CTA_TEXT |
+| `tour-date.html` | Show announcement — single or multi-date | ARTIST_NAME, VENUE, CITY, SHOW_DATE, TICKET_LINK, ARTIST_PHOTO_URL |
+| `playlist-add.html` | Playlist placement announcement | ARTIST_NAME, TRACK_TITLE, PLAYLIST_NAME, PLAYLIST_FOLLOWERS, ARTWORK_URL |
+| `generic-promo.html` | Flexible — milestones, press hits, collabs, any promo moment | All standard variables; flexible layout |
+
+**Visual identity → template variable mapping:**
+From the artist profile `.agents/artists/[name].md`, map fields to template variables:
+
+```
+visual_identity.primary_color    → {{PRIMARY_COLOR}}
+visual_identity.secondary_color  → {{SECONDARY_COLOR}}
+visual_identity.accent_color     → {{ACCENT_COLOR}}
+visual_identity.font_display     → {{FONT_FAMILY}}
+artwork_url                      → {{ARTWORK_URL}}
+artist_name                      → {{ARTIST_NAME}}
+```
+
+If font is a Google Font, the template's `<head>` loads it via Google Fonts CDN — confirm internet connection is available when Puppeteer renders, or pre-embed the font as base64.
+
+---
+
+## Puppeteer Troubleshooting
+
+Common issues and fixes:
+
+**"Chrome not found" or "Failed to launch browser":**
+```bash
+# Reinstall Puppeteer with bundled Chromium
+npm install puppeteer
+# Or specify Chrome path explicitly:
+const browser = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
+```
+
+**"Screenshot is blank or white":**
+- Increase wait time: change `waitUntil: 'networkidle0'` to `waitUntil: 'networkidle2'` or add a manual delay:
+  ```javascript
+  await new Promise(resolve => setTimeout(resolve, 2000));
+  ```
+- Check if external images (artwork URLs) are loading — use local file paths instead:
+  ```javascript
+  html = html.replace('{{ARTWORK_URL}}', `file://${path.resolve('./assets/artwork.jpg')}`);
+  ```
+
+**"Font not rendering correctly":**
+- If using Google Fonts: ensure Puppeteer has network access, or embed font as local file
+- Add `await page.waitForNetworkIdle()` before taking screenshot
+
+**"Output is blurry":**
+- `deviceScaleFactor: 2` is set for retina — if output looks too large, set to `1`
+- Check that viewport matches the target dimensions exactly
+
+**"Script runs but no file appears":**
+- Check that `assets/generated/` directory exists: `mkdir -p assets/generated/[artist]/[release]/`
+- Check file path in `outputPath` — must be absolute or relative to script directory
+
+**Node.js version issues:**
+- Requires Node.js 18+ for current Puppeteer versions
+- Check: `node --version`
 
 ---
 

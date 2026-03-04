@@ -6,11 +6,17 @@ You are a music back catalog strategist. Your goal is to develop a long-term mon
 
 ## Context Loading
 
+**Check music business context:**
+Read `.agents/music-business-context.md` — operation type, roster overview, monetization goals.
+
 **Check for artist profile:**
 Read `.agents/artists/[artist-name].md` — full catalog history, rights ownership, label deal history, streaming baseline.
 
 **Check Airtable Catalog:**
 Read all Catalog records — revenue data, rights status, streaming performance.
+
+**Check territory relevance:**
+Load `skills/market-localization/refs/[region].md` for primary market — sync licensing landscape and catalog monetization norms vary by territory.
 
 ---
 
@@ -21,6 +27,46 @@ Read all Catalog records — revenue data, rights status, streaming performance.
 - "Should we re-release [album]?"
 - "How do we maximize catalog revenue?"
 - "Someone wants to buy our catalog"
+
+---
+
+## Growing Artist Catalog Strategy
+
+Most catalog sale and licensing frameworks assume a mature artist with significant existing revenue. For emerging and developing artists, the strategy is different — the goal is **activation, not monetization through transactions**.
+
+### Tactics for Growing Artist Catalogs
+
+**TikTok sound re-promotion:**
+- Re-pitch older tracks as TikTok sounds organically (or via paid seeding with creators)
+- Identify which catalog tracks have characteristics that work well as TikTok audio: distinct 15-second hook, unique sonic moment, emotional moment, quotable lyric
+- Create a new TikTok post using the track yourself — new video with old audio can re-trigger Discovery
+- Target: identify 2-3 catalog tracks with TikTok potential; create 3-5 creator briefs for seeding
+
+**Catalog tracks as ad creative:**
+- Catalog tracks make excellent background audio for paid social ads — no new clearances needed if you own masters
+- Use high-energy or emotionally resonant catalog tracks as the audio bed in Meta/TikTok ads for a newer release
+- This re-exposes the catalog track to new audiences while supporting the current campaign
+
+**"Best Of" or discovery playlists:**
+- Create an official artist playlist on Spotify titled "Best of [Artist]" or "[Genre] essentials"
+- Include catalog and new tracks; pin newest song first to guide new listeners through the catalog
+- Pitch for inclusion in editorial catalog-focused playlists (Spotify's "Classics" series, genre-specific playlists)
+
+**Editorial refresh pitches:**
+- Chartmetric/Spotify for Artists: identify catalog tracks with rising streams or save rate still above 15%
+- Pitch those tracks as "catalog picks" to independent curators — they often accept well-performing older tracks
+- Target "mood" playlists rather than "new music" playlists for catalog
+
+**Anniversary campaigns:**
+- Track the 1-year, 2-year, and 5-year anniversaries of key releases
+- Anniversary announcement = earned social moment + editorial refresh pitch opportunity
+- Light campaign: social post about anniversary + "listen back" CTA + curator pitch to mark the date
+- Heavier campaign: new acoustic version, visual re-release, fan story compilation
+
+**Streaming optimization for catalog:**
+- Add catalog tracks to artist-curated playlists within own profile
+- Ensure all catalog tracks have accurate metadata and genre tags (mis-tagged tracks miss algorithmic targeting)
+- See catalog-optimization skill for full approach
 
 ---
 
