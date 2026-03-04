@@ -1,0 +1,44 @@
+# Local agent context — NEVER commit these
+.agents/
+
+# Generated assets
+assets/generated/
+
+# Node
+node_modules/
+.npm/
+*.log
+npm-debug.log*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.Spotlight-V100
+.Trashes
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Temp files
+*.tmp
+*.temp

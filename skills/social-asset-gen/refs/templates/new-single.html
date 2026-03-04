@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: {{PRIMARY_COLOR}};
+    --secondary: {{SECONDARY_COLOR}};
+    --accent: {{ACCENT_COLOR}};
+    --light: {{LIGHT_COLOR}};
+    --font-display: '{{FONT_DISPLAY}}', 'Bebas Neue', Impact, sans-serif;
+    --font-body: '{{FONT_BODY}}', 'Inter', Arial, sans-serif;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap');
+
+  body {
+    width: {{WIDTH}}px;
+    height: {{HEIGHT}}px;
+    overflow: hidden;
+    background-color: var(--secondary);
+    font-family: var(--font-body);
+    position: relative;
+  }
+
+  .bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+  }
+
+  .gradient-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      var(--secondary) 65%,
+      var(--secondary) 100%
+    );
+  }
+
+  .artwork {
+    position: absolute;
+    top: {{ARTWORK_TOP}};
+    left: 50%;
+    transform: translateX(-50%);
+    width: {{ARTWORK_SIZE}};
+    height: {{ARTWORK_SIZE}};
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: {{CONTENT_PADDING}};
+    text-align: center;
+  }
+
+  .label {
+    font-family: var(--font-body);
+    font-size: {{LABEL_SIZE}};
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5em;
+  }
+
+  .track-title {
+    font-family: var(--font-display);
+    font-size: {{TITLE_SIZE}};
+    text-transform: uppercase;
+    color: var(--light);
+    line-height: 1;
+    margin-bottom: 0.2em;
+    letter-spacing: 0.02em;
+  }
+
+  .artist-name {
+    font-family: var(--font-body);
+    font-size: {{ARTIST_SIZE}};
+    font-weight: 400;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: {{DATE_MARGIN}};
+    letter-spacing: 0.05em;
+  }
+
+  .release-date {
+    font-family: var(--font-body);
+    font-size: {{DATE_SIZE}};
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.4em 1.2em;
+    border: 2px solid var(--accent);
+    display: inline-block;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+  <!-- Background image (AI-generated or artist photo) -->
+  <img class="bg-image" src="{{BG_IMAGE_URL}}" alt="" onerror="this.style.display='none'">
+  <div class="gradient-overlay"></div>
+
+  <!-- Artwork -->
+  <img class="artwork" src="{{ARTWORK_URL}}" alt="{{RELEASE_TITLE}}">
+
+  <!-- Text content -->
+  <div class="content">
+    <div class="label">New Single</div>
+    <div class="track-title">{{RELEASE_TITLE}}</div>
+    <div class="artist-name">{{ARTIST_NAME}}</div>
+    <div class="release-date">{{RELEASE_DATE}}</div>
+  </div>
+</body>
+</html>

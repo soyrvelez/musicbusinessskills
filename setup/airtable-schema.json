@@ -1,0 +1,180 @@
+{
+  "description": "Airtable schema for Music Business Skills operational database. Use this as reference when setting up your Airtable base. Table and field names should match exactly for skills to work correctly.",
+  "base_name_suggestion": "Music Business Ops",
+  "tables": [
+    {
+      "name": "Roster",
+      "description": "Artist roster — one record per artist",
+      "fields": [
+        { "name": "artist_name", "type": "singleLineText", "description": "Stage name exactly as it appears in metadata" },
+        { "name": "status", "type": "singleSelect", "options": ["active", "inactive", "prospective"], "description": "Roster status" },
+        { "name": "genres", "type": "multipleSelects", "description": "Primary genres (be specific)" },
+        { "name": "territories", "type": "multipleSelects", "description": "Priority markets" },
+        { "name": "monthly_listeners", "type": "number", "description": "Spotify monthly listeners (updated monthly)" },
+        { "name": "spotify_uri", "type": "singleLineText", "description": "spotify:artist:XXXXXXXX" },
+        { "name": "chartmetric_id", "type": "number", "description": "Chartmetric artist ID" },
+        { "name": "instagram_handle", "type": "singleLineText" },
+        { "name": "tiktok_handle", "type": "singleLineText" },
+        { "name": "youtube_channel", "type": "url" },
+        { "name": "distributor", "type": "singleLineText" },
+        { "name": "label", "type": "singleLineText", "description": "Label name or 'Independent'" },
+        { "name": "pro", "type": "singleLineText", "description": "PRO registration (ASCAP, BMI, etc.)" },
+        { "name": "ipi_number", "type": "singleLineText", "description": "IPI/CAE number for PRO" },
+        { "name": "career_stage", "type": "singleSelect", "options": ["emerging", "developing", "established"] },
+        { "name": "booking_agent", "type": "singleLineText" },
+        { "name": "manager", "type": "singleLineText" },
+        { "name": "attorney", "type": "singleLineText" },
+        { "name": "notes", "type": "multilineText" },
+        { "name": "last_updated", "type": "date" }
+      ]
+    },
+    {
+      "name": "Releases",
+      "description": "Releases — one record per release (single, EP, album, etc.)",
+      "fields": [
+        { "name": "title", "type": "singleLineText", "description": "Release title" },
+        { "name": "artist", "type": "linkedRecord", "linkedTable": "Roster", "description": "Link to artist in Roster" },
+        { "name": "release_date", "type": "date" },
+        { "name": "type", "type": "singleSelect", "options": ["single", "EP", "album", "mixtape", "compilation", "live"] },
+        { "name": "upc", "type": "singleLineText", "description": "UPC barcode (albums/EPs)" },
+        { "name": "status", "type": "singleSelect", "options": ["planning", "in_production", "submitted", "pre_release", "released", "archived"] },
+        { "name": "territories", "type": "multipleSelects", "description": "Distribution territories" },
+        { "name": "distributor", "type": "singleLineText" },
+        { "name": "genre", "type": "singleLineText" },
+        { "name": "spotify_url", "type": "url" },
+        { "name": "presave_url", "type": "url" },
+        { "name": "streams_total", "type": "number", "description": "Cumulative stream count (updated on refresh)" },
+        { "name": "spotify_editorial_adds", "type": "multilineText", "description": "List of Spotify editorial playlists" },
+        { "name": "press_coverage", "type": "multilineText", "description": "Press hits (publication, URL, date)" },
+        { "name": "strategy_notes", "type": "multilineText" },
+        { "name": "last_updated", "type": "date" }
+      ]
+    },
+    {
+      "name": "Shows",
+      "description": "Live shows — one record per show",
+      "fields": [
+        { "name": "date", "type": "date" },
+        { "name": "venue", "type": "singleLineText" },
+        { "name": "city", "type": "singleLineText" },
+        { "name": "country", "type": "singleLineText" },
+        { "name": "artist", "type": "linkedRecord", "linkedTable": "Roster" },
+        { "name": "status", "type": "singleSelect", "options": ["prospecting", "hold", "offer", "confirmed", "advanced", "completed", "cancelled"] },
+        { "name": "capacity", "type": "number" },
+        { "name": "guarantee", "type": "currency", "description": "Negotiated guarantee" },
+        { "name": "deal_type", "type": "singleSelect", "options": ["guarantee_vs_percentage", "guarantee_only", "door_deal", "percentage_only"] },
+        { "name": "percentage", "type": "number", "description": "Artist percentage of adjusted gross" },
+        { "name": "promoter", "type": "singleLineText" },
+        { "name": "promoter_contact", "type": "email" },
+        { "name": "ticket_price", "type": "currency", "description": "Primary ticket price" },
+        { "name": "actual_attendance", "type": "number", "description": "Actual tickets sold (post-show)" },
+        { "name": "actual_gross", "type": "currency", "description": "Actual ticket gross (post-show)" },
+        { "name": "actual_guarantee_paid", "type": "currency", "description": "Amount actually paid out" },
+        { "name": "merch_gross", "type": "currency", "description": "Merchandise gross at show" },
+        { "name": "advance_notes", "type": "multilineText", "description": "Show advance details" },
+        { "name": "load_in_time", "type": "singleLineText" },
+        { "name": "soundcheck_time", "type": "singleLineText" },
+        { "name": "doors_time", "type": "singleLineText" },
+        { "name": "showtime", "type": "singleLineText" },
+        { "name": "curfew", "type": "singleLineText" },
+        { "name": "notes", "type": "multilineText" }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "description": "Operational task list — one record per task",
+      "fields": [
+        { "name": "title", "type": "singleLineText", "description": "Task title — specific and actionable" },
+        { "name": "skill", "type": "singleLineText", "description": "Which skill is used to execute this task" },
+        { "name": "artist", "type": "linkedRecord", "linkedTable": "Roster", "description": "Which artist (blank for operational tasks)" },
+        { "name": "status", "type": "singleSelect", "options": ["pending", "in_progress", "blocked", "completed", "cancelled"] },
+        { "name": "priority", "type": "singleSelect", "options": ["high", "medium", "low"] },
+        { "name": "due_date", "type": "date" },
+        { "name": "completed_date", "type": "date" },
+        { "name": "owner", "type": "singleLineText", "description": "Who is responsible" },
+        { "name": "workflow", "type": "singleLineText", "description": "Which workflow this task belongs to" },
+        { "name": "description", "type": "multilineText" },
+        { "name": "notes", "type": "multilineText" }
+      ]
+    },
+    {
+      "name": "Contacts",
+      "description": "Industry contacts — one record per person",
+      "fields": [
+        { "name": "name", "type": "singleLineText" },
+        { "name": "role", "type": "singleLineText", "description": "e.g., Booking Agent, Music Supervisor, Publicist, Promoter" },
+        { "name": "company", "type": "singleLineText" },
+        { "name": "email", "type": "email" },
+        { "name": "phone", "type": "phoneNumber" },
+        { "name": "territory", "type": "multipleSelects", "description": "Markets this contact covers" },
+        { "name": "relationship_strength", "type": "singleSelect", "options": ["warm", "working", "new", "cold"] },
+        { "name": "category", "type": "singleSelect", "options": ["booking", "promotion", "press", "sync", "radio", "legal", "financial", "label", "distributor", "other"] },
+        { "name": "artists_worked_with", "type": "multipleRecordLinks", "linkedTable": "Roster" },
+        { "name": "last_contact_date", "type": "date" },
+        { "name": "follow_up_date", "type": "date" },
+        { "name": "notes", "type": "multilineText", "description": "Relationship notes, pitch history, preferences" }
+      ]
+    },
+    {
+      "name": "Learnings",
+      "description": "Operational learnings log — capture insights as they emerge",
+      "fields": [
+        { "name": "date", "type": "date" },
+        { "name": "skill", "type": "singleLineText", "description": "Which skill generated this learning" },
+        { "name": "insight", "type": "multilineText", "description": "The specific learning or observation" },
+        { "name": "source", "type": "singleLineText", "description": "Where this came from" },
+        { "name": "territory", "type": "singleLineText", "description": "Territory if market-specific" },
+        { "name": "artist", "type": "linkedRecord", "linkedTable": "Roster", "description": "Artist if artist-specific (blank for general)" },
+        { "name": "applied", "type": "checkbox", "description": "Has this learning been applied?" },
+        { "name": "tags", "type": "multipleSelects", "description": "Topic tags for searchability" }
+      ]
+    },
+    {
+      "name": "Catalog",
+      "description": "Track-level catalog — one record per track",
+      "fields": [
+        { "name": "track_title", "type": "singleLineText" },
+        { "name": "artist", "type": "linkedRecord", "linkedTable": "Roster" },
+        { "name": "isrc", "type": "singleLineText", "description": "International Standard Recording Code" },
+        { "name": "album", "type": "linkedRecord", "linkedTable": "Releases" },
+        { "name": "release_date", "type": "date" },
+        { "name": "rights_holder", "type": "singleLineText", "description": "Who controls the master recording" },
+        { "name": "publisher", "type": "singleLineText", "description": "Who controls the composition" },
+        { "name": "split_documented", "type": "checkbox", "description": "Is the split sheet on file?" },
+        { "name": "co_writers", "type": "multilineText", "description": "Co-writer names and split percentages" },
+        { "name": "producer", "type": "singleLineText" },
+        { "name": "sample_cleared", "type": "checkbox", "description": "If samples used: are they cleared?" },
+        { "name": "duration", "type": "singleLineText", "description": "Track duration (mm:ss)" },
+        { "name": "explicit", "type": "checkbox" },
+        { "name": "genre", "type": "singleLineText" },
+        { "name": "streams_total", "type": "number", "description": "Cumulative streams (updated on data refresh)" },
+        { "name": "metadata_verified", "type": "checkbox", "description": "Has metadata been verified across all platforms?" },
+        { "name": "notes", "type": "multilineText" }
+      ]
+    },
+    {
+      "name": "Campaigns",
+      "description": "Marketing campaigns — one record per campaign",
+      "fields": [
+        { "name": "name", "type": "singleLineText", "description": "Campaign name" },
+        { "name": "artist", "type": "linkedRecord", "linkedTable": "Roster" },
+        { "name": "release", "type": "linkedRecord", "linkedTable": "Releases" },
+        { "name": "platform", "type": "multipleSelects", "options": ["Meta (Instagram/Facebook)", "TikTok", "YouTube", "Spotify", "Google", "Other"] },
+        { "name": "campaign_type", "type": "singleSelect", "options": ["streaming_push", "presave", "tour_promo", "brand_awareness", "retargeting"] },
+        { "name": "budget", "type": "currency", "description": "Total campaign budget" },
+        { "name": "spend_actual", "type": "currency", "description": "Actual spend to date" },
+        { "name": "start_date", "type": "date" },
+        { "name": "end_date", "type": "date" },
+        { "name": "status", "type": "singleSelect", "options": ["planned", "active", "paused", "completed"] },
+        { "name": "objective", "type": "singleLineText", "description": "e.g., streams, saves, presaves, clicks" },
+        { "name": "target_metric_goal", "type": "number" },
+        { "name": "target_metric_actual", "type": "number" },
+        { "name": "cpm", "type": "currency", "description": "Cost per thousand impressions (actual)" },
+        { "name": "cpc", "type": "currency", "description": "Cost per click (actual)" },
+        { "name": "roas", "type": "number", "description": "Return on ad spend" },
+        { "name": "notes", "type": "multilineText", "description": "Campaign insights and optimization notes" },
+        { "name": "territory", "type": "multipleSelects", "description": "Targeted territories" }
+      ]
+    }
+  ]
+}

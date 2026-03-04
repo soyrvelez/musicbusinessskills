@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: {{PRIMARY_COLOR}};
+    --secondary: {{SECONDARY_COLOR}};
+    --accent: {{ACCENT_COLOR}};
+    --light: {{LIGHT_COLOR}};
+    --font-display: '{{FONT_DISPLAY}}', 'Bebas Neue', Impact, sans-serif;
+    --font-body: '{{FONT_BODY}}', 'Inter', Arial, sans-serif;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap');
+
+  body {
+    width: {{WIDTH}}px;
+    height: {{HEIGHT}}px;
+    overflow: hidden;
+    background-color: var(--secondary);
+    font-family: var(--font-body);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: {{BG_OPACITY}};
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background-color: var(--secondary);
+    opacity: {{OVERLAY_OPACITY}};
+  }
+
+  /* Geometric accent elements */
+  .accent-line-v {
+    position: absolute;
+    left: {{LINE_LEFT}};
+    top: 0;
+    bottom: 0;
+    width: {{LINE_WIDTH}};
+    background-color: var(--accent);
+  }
+
+  .accent-line-h {
+    position: absolute;
+    top: {{LINE_TOP}};
+    left: 0;
+    right: 0;
+    height: {{LINE_HEIGHT}};
+    background-color: var(--accent);
+    opacity: 0.3;
+  }
+
+  /* Corner marks */
+  .corner-tl, .corner-br {
+    position: absolute;
+    width: {{CORNER_SIZE}};
+    height: {{CORNER_SIZE}};
+    border-color: var(--accent);
+    border-style: solid;
+    opacity: 0.6;
+  }
+
+  .corner-tl {
+    top: {{CORNER_INSET}};
+    left: {{CORNER_INSET}};
+    border-width: 3px 0 0 3px;
+  }
+
+  .corner-br {
+    bottom: {{CORNER_INSET}};
+    right: {{CORNER_INSET}};
+    border-width: 0 3px 3px 0;
+  }
+
+  /* Content layout */
+  .content {
+    position: relative;
+    text-align: center;
+    padding: {{CONTENT_PADDING}};
+    max-width: 85%;
+  }
+
+  .eyebrow {
+    font-size: {{EYEBROW_SIZE}};
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5em;
+  }
+
+  .headline {
+    font-family: var(--font-display);
+    font-size: {{HEADLINE_SIZE}};
+    text-transform: uppercase;
+    color: var(--light);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    margin-bottom: 0.4em;
+  }
+
+  .subheadline {
+    font-size: {{SUB_SIZE}};
+    color: rgba(255,255,255,0.75);
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: {{BODY_MARGIN}};
+  }
+
+  .body-text {
+    font-size: {{BODY_SIZE}};
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+    margin-bottom: 1em;
+  }
+
+  .artist-tag {
+    font-family: var(--font-display);
+    font-size: {{TAG_SIZE}};
+    text-transform: uppercase;
+    color: var(--light);
+    letter-spacing: 0.15em;
+    opacity: 0.5;
+  }
+</style>
+</head>
+<body>
+  <img class="bg-image" src="{{BG_IMAGE_URL}}" alt="" onerror="this.style.display='none'">
+  <div class="overlay"></div>
+  <div class="accent-line-v"></div>
+  <div class="accent-line-h"></div>
+  <div class="corner-tl"></div>
+  <div class="corner-br"></div>
+
+  <div class="content">
+    <div class="eyebrow">{{EYEBROW_TEXT}}</div>
+    <div class="headline">{{HEADLINE_TEXT}}</div>
+    <div class="subheadline">{{SUBHEADLINE_TEXT}}</div>
+    <div class="body-text">{{BODY_TEXT}}</div>
+    <div class="artist-tag">{{ARTIST_NAME}}</div>
+  </div>
+</body>
+</html>

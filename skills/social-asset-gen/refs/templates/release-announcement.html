@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: {{PRIMARY_COLOR}};
+    --secondary: {{SECONDARY_COLOR}};
+    --accent: {{ACCENT_COLOR}};
+    --light: {{LIGHT_COLOR}};
+    --font-display: '{{FONT_DISPLAY}}', 'Bebas Neue', Impact, sans-serif;
+    --font-body: '{{FONT_BODY}}', 'Inter', Arial, sans-serif;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap');
+
+  body {
+    width: {{WIDTH}}px;
+    height: {{HEIGHT}}px;
+    overflow: hidden;
+    background-color: var(--secondary);
+    font-family: var(--font-body);
+    position: relative;
+  }
+
+  /* Full-bleed artwork with overlay — for EP/Album releases */
+  .artwork-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.1) 0%,
+      rgba(0,0,0,0.3) 40%,
+      rgba(0,0,0,0.85) 75%,
+      rgba(0,0,0,0.95) 100%
+    );
+  }
+
+  /* Accent bar at top */
+  .accent-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: {{BAR_HEIGHT}};
+    background-color: var(--accent);
+  }
+
+  /* Artist logo / name watermark (top left) */
+  .artist-watermark {
+    position: absolute;
+    top: {{WATERMARK_TOP}};
+    left: {{CONTENT_PADDING}};
+    font-family: var(--font-display);
+    font-size: {{WATERMARK_SIZE}};
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+  }
+
+  /* Main content — bottom anchored */
+  .content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: {{CONTENT_PADDING}};
+  }
+
+  .release-type {
+    font-size: {{TYPE_SIZE}};
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4em;
+  }
+
+  .release-title {
+    font-family: var(--font-display);
+    font-size: {{TITLE_SIZE}};
+    text-transform: uppercase;
+    color: var(--light);
+    line-height: 0.95;
+    margin-bottom: 0.3em;
+    letter-spacing: 0.01em;
+  }
+
+  .artist-name {
+    font-size: {{ARTIST_SIZE}};
+    font-weight: 400;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: {{TRACK_LIST_MARGIN}};
+    letter-spacing: 0.04em;
+  }
+
+  /* Track listing (for EP/Album) */
+  .track-list {
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 0.6em;
+    margin-bottom: 0.8em;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.2em 1em;
+  }
+
+  .track-item {
+    font-size: {{TRACK_SIZE}};
+    color: rgba(255,255,255,0.6);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .track-item::before {
+    content: attr(data-num) ". ";
+    opacity: 0.5;
+  }
+
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    flex-wrap: wrap;
+  }
+
+  .release-date-pill {
+    background-color: var(--accent);
+    color: var(--secondary);
+    font-size: {{DATE_SIZE}};
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4em 1em;
+    border-radius: 4px;
+  }
+
+  .listen-text {
+    font-size: {{LISTEN_SIZE}};
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+  <!-- Full artwork background -->
+  <img class="artwork-bg" src="{{ARTWORK_URL}}" alt="{{RELEASE_TITLE}}" onerror="this.style.background='var(--primary)'">
+  <div class="overlay"></div>
+  <div class="accent-bar"></div>
+
+  <!-- Artist watermark -->
+  <div class="artist-watermark">{{ARTIST_NAME}}</div>
+
+  <!-- Main content -->
+  <div class="content">
+    <div class="release-type">{{RELEASE_TYPE}}</div>
+    <div class="release-title">{{RELEASE_TITLE}}</div>
+    <div class="artist-name">{{ARTIST_NAME}}</div>
+
+    <!-- Track listing (inject dynamically; hide if single) -->
+    {{#if TRACK_LIST}}
+    <div class="track-list">
+      {{TRACK_LIST_HTML}}
+    </div>
+    {{/if}}
+
+    <div class="cta-row">
+      <div class="release-date-pill">{{RELEASE_DATE}}</div>
+      <div class="listen-text">{{CTA_TEXT}}</div>
+    </div>
+  </div>
+</body>
+</html>

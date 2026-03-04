@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: {{PRIMARY_COLOR}};
+    --secondary: {{SECONDARY_COLOR}};
+    --accent: {{ACCENT_COLOR}};
+    --light: {{LIGHT_COLOR}};
+    --font-display: '{{FONT_DISPLAY}}', 'Bebas Neue', Impact, sans-serif;
+    --font-body: '{{FONT_BODY}}', 'Inter', Arial, sans-serif;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap');
+
+  body {
+    width: {{WIDTH}}px;
+    height: {{HEIGHT}}px;
+    overflow: hidden;
+    background-color: var(--secondary);
+    font-family: var(--font-body);
+    position: relative;
+  }
+
+  .bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;
+    filter: grayscale(30%);
+  }
+
+  .gradient-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      var(--secondary) 0%,
+      transparent 60%,
+      var(--primary) 100%
+    );
+    opacity: 0.85;
+  }
+
+  .artist-photo {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: 80%;
+    width: auto;
+    object-fit: contain;
+    object-position: bottom right;
+    opacity: 0.9;
+  }
+
+  .content {
+    position: absolute;
+    top: 50%;
+    left: {{CONTENT_LEFT}};
+    transform: translateY(-50%);
+    max-width: 70%;
+  }
+
+  .label {
+    font-family: var(--font-body);
+    font-size: {{LABEL_SIZE}};
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6em;
+  }
+
+  .artist-name {
+    font-family: var(--font-display);
+    font-size: {{ARTIST_SIZE}};
+    text-transform: uppercase;
+    color: var(--light);
+    line-height: 0.9;
+    margin-bottom: 0.4em;
+    letter-spacing: 0.02em;
+  }
+
+  .divider {
+    width: 80px;
+    height: 4px;
+    background-color: var(--accent);
+    margin: 0.6em 0;
+    border-radius: 2px;
+  }
+
+  .show-info {
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 0.3em;
+  }
+
+  .show-date {
+    font-family: var(--font-display);
+    font-size: {{DATE_SIZE}};
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+
+  .show-venue {
+    font-size: {{VENUE_SIZE}};
+    font-weight: 600;
+    margin-top: 0.2em;
+  }
+
+  .show-city {
+    font-size: {{CITY_SIZE}};
+    font-weight: 400;
+    opacity: 0.8;
+    margin-top: 0.15em;
+  }
+
+  .ticket-cta {
+    display: inline-block;
+    margin-top: 1.2em;
+    padding: 0.5em 1.4em;
+    background-color: var(--accent);
+    color: var(--secondary);
+    font-size: {{CTA_SIZE}};
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+  <img class="bg-image" src="{{BG_IMAGE_URL}}" alt="" onerror="this.style.display='none'">
+  <div class="gradient-overlay"></div>
+  <img class="artist-photo" src="{{ARTIST_PHOTO_URL}}" alt="" onerror="this.style.display='none'">
+
+  <div class="content">
+    <div class="label">{{TOUR_NAME}}</div>
+    <div class="artist-name">{{ARTIST_NAME}}</div>
+    <div class="divider"></div>
+    <div class="show-info">
+      <div class="show-date">{{SHOW_DATE}}</div>
+      <div class="show-venue">{{VENUE_NAME}}</div>
+      <div class="show-city">{{SHOW_CITY}}</div>
+    </div>
+    <div class="ticket-cta">{{CTA_TEXT}}</div>
+  </div>
+</body>
+</html>
