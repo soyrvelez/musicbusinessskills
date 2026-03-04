@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Required for Figma MCP capture -->
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: var(--p, #C4402F);
+    --secondary: var(--s, #1A1A2E);
+    --accent: var(--a, #F4A01C);
+    --font-display: var(--fd, 'Bebas Neue'), Impact, sans-serif;
+    --font-body: var(--fb, 'Inter'), Arial, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--secondary);
+    font-family: var(--font-body);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+  }
+
+  .gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.05) 0%,
+      var(--secondary) 60%
+    );
+  }
+
+  .artwork {
+    position: absolute;
+    top: 6vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(60vw, 60vh);
+    height: min(60vw, 60vh);
+    object-fit: cover;
+    border-radius: clamp(4px, 1vw, 12px);
+    box-shadow: 0 4vh 8vh rgba(0,0,0,0.55);
+    z-index: 2;
+  }
+
+  .content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    padding: 5vh 6vw 6vh;
+    text-align: center;
+  }
+
+  .label {
+    font-family: var(--font-body);
+    font-size: clamp(10px, 2vw, 18px);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1vh;
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 10vw, 96px);
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5vh;
+  }
+
+  .artist {
+    font-size: clamp(12px, 2.5vw, 22px);
+    font-weight: 400;
+    color: rgba(255,255,255,0.72);
+    letter-spacing: 0.06em;
+    margin-bottom: 2.5vh;
+  }
+
+  .cta {
+    display: inline-block;
+    font-size: clamp(10px, 1.8vw, 16px);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    background: var(--accent);
+    padding: 0.6em 2em;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+  <img class="bg" id="bg-img" src="" alt="" onerror="this.style.display='none'">
+  <div class="gradient"></div>
+  <img class="artwork" id="artwork-img" src="" alt="">
+  <div class="content">
+    <div class="label" id="label">Nuevo Sencillo</div>
+    <div class="title" id="title">TÍTULO</div>
+    <div class="artist" id="artist">Nombre del Artista</div>
+    <div class="cta" id="cta">Disponible ahora</div>
+  </div>
+
+  <script>
+    // Inject variables from URL query params or {{PLACEHOLDER}} replacement
+    const p = new URLSearchParams(location.search);
+    const get = (key, fallback) => p.get(key) || fallback;
+
+    // Colors → CSS custom properties
+    const r = document.documentElement;
+    if (p.get('PRIMARY_COLOR'))   r.style.setProperty('--p', p.get('PRIMARY_COLOR'));
+    if (p.get('SECONDARY_COLOR')) r.style.setProperty('--s', p.get('SECONDARY_COLOR'));
+    if (p.get('ACCENT_COLOR'))    r.style.setProperty('--a', p.get('ACCENT_COLOR'));
+    if (p.get('FONT_FAMILY'))     r.style.setProperty('--fd', `'${p.get('FONT_FAMILY')}'`);
+
+    // Text content
+    const title  = get('RELEASE_TITLE', '{{RELEASE_TITLE}}');
+    const artist = get('ARTIST_NAME',   '{{ARTIST_NAME}}');
+    const date   = get('RELEASE_DATE',  '{{RELEASE_DATE}}');
+    const cta    = get('CTA_TEXT',      '{{CTA_TEXT}}');
+    const label  = get('LABEL',         'Nuevo Sencillo');
+
+    document.getElementById('title').textContent  = title;
+    document.getElementById('artist').textContent = artist;
+    document.getElementById('cta').textContent    = cta || date;
+    document.getElementById('label').textContent  = label;
+
+    // Images
+    const artwork = get('ARTWORK_URL', '{{ARTWORK_URL}}');
+    const bg      = get('BG_IMAGE_URL', '{{BG_IMAGE_URL}}');
+    if (artwork) document.getElementById('artwork-img').src = artwork;
+    if (bg)      document.getElementById('bg-img').src = bg;
+  </script>
+</body>
+</html>

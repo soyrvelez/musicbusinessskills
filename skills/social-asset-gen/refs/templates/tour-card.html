@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Required for Figma MCP capture -->
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: var(--p, #C4402F);
+    --secondary: var(--s, #1A1A2E);
+    --accent: var(--a, #F4A01C);
+    --font-display: var(--fd, 'Bebas Neue'), Impact, sans-serif;
+    --font-body: var(--fb, 'Inter'), Arial, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--secondary);
+    font-family: var(--font-body);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;
+  }
+
+  .gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0,0,0,0.4) 40%,
+      var(--secondary) 75%
+    );
+  }
+
+  .artist-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 65%;
+    object-fit: cover;
+    object-position: top center;
+    z-index: 1;
+  }
+
+  .content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    padding: 4vh 6vw 5vh;
+  }
+
+  .tag {
+    font-family: var(--font-body);
+    font-size: clamp(9px, 1.6vw, 14px);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5vh;
+  }
+
+  .artist-name {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 12vw, 110px);
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    margin-bottom: 2vh;
+  }
+
+  .divider {
+    width: 4vw;
+    height: 3px;
+    background: var(--accent);
+    margin-bottom: 2.5vh;
+  }
+
+  .show-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8vh;
+    margin-bottom: 3vh;
+  }
+
+  .detail-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5vw;
+  }
+
+  .detail-icon {
+    width: clamp(14px, 2.5vw, 22px);
+    height: clamp(14px, 2.5vw, 22px);
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  .detail-text {
+    font-size: clamp(12px, 2.5vw, 20px);
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.04em;
+  }
+
+  .detail-text.muted {
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    font-size: clamp(10px, 2vw, 16px);
+  }
+
+  .ticket-btn {
+    display: inline-block;
+    font-size: clamp(10px, 2vw, 16px);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    background: var(--accent);
+    padding: 0.8em 2.5em;
+    border-radius: 3px;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+  <img class="bg" id="bg-img" src="" alt="" onerror="this.style.display='none'">
+  <img class="artist-photo" id="artist-photo" src="" alt="" onerror="this.style.display='none'">
+  <div class="gradient"></div>
+
+  <div class="content">
+    <div class="tag">En Vivo</div>
+    <div class="artist-name" id="artist-name">ARTISTA</div>
+    <div class="divider"></div>
+    <div class="show-details">
+      <div class="detail-row">
+        <div class="detail-text" id="show-date">Fecha</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-text" id="venue">Venue</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-text muted" id="city">Ciudad</div>
+      </div>
+    </div>
+    <a class="ticket-btn" id="ticket-btn" href="#">Boletos disponibles</a>
+  </div>
+
+  <script>
+    const p = new URLSearchParams(location.search);
+    const get = (key, fallback) => p.get(key) || fallback;
+
+    const r = document.documentElement;
+    if (p.get('PRIMARY_COLOR'))   r.style.setProperty('--p', p.get('PRIMARY_COLOR'));
+    if (p.get('SECONDARY_COLOR')) r.style.setProperty('--s', p.get('SECONDARY_COLOR'));
+    if (p.get('ACCENT_COLOR'))    r.style.setProperty('--a', p.get('ACCENT_COLOR'));
+    if (p.get('FONT_FAMILY'))     r.style.setProperty('--fd', `'${p.get('FONT_FAMILY')}'`);
+
+    document.getElementById('artist-name').textContent = get('ARTIST_NAME', '{{ARTIST_NAME}}');
+    document.getElementById('show-date').textContent   = get('SHOW_DATE',   '{{SHOW_DATE}}');
+    document.getElementById('venue').textContent        = get('VENUE',       '{{VENUE}}');
+    document.getElementById('city').textContent         = get('CITY',        '{{CITY}}');
+    document.getElementById('ticket-btn').textContent   = get('TICKET_LINK', 'Boletos disponibles');
+
+    const photo = get('ARTIST_PHOTO_URL', '{{ARTIST_PHOTO_URL}}');
+    const bg    = get('BG_IMAGE_URL',     '{{BG_IMAGE_URL}}');
+    if (photo) document.getElementById('artist-photo').src = photo;
+    if (bg)    document.getElementById('bg-img').src = bg;
+  </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
-# Social Asset Generation
+# Social Asset Generation (Figma MCP Native)
 
-You are a social media asset generator. Your goal is to produce pixel-perfect static images for every platform and format — using AI image generation (mcp-image / Nano Banana) for creative visuals and Puppeteer HTML-to-PNG rendering for exactly-sized layout exports — so the artist always has professional-quality assets ready for every post.
+You are a social media asset generator. Your goal is to produce pixel-perfect images for every platform using the Figma MCP — pushing HTML layouts into Figma as named frames, then exporting as PNG — so the artist has professional assets in a live Figma file and local PNG exports ready for every post.
 
 ---
 
@@ -28,211 +28,225 @@ Load `skills/social-asset-gen/refs/platform-sizes.md` for exact dimensions.
 - "Generate all platform sizes for [artwork]"
 - "Create tour date announcement graphic"
 - "I need a Spotify Canvas for [title]"
+- "Push assets to Figma for [artist]"
 
 ---
 
-## Two-Layer Generation System
+## Generation System — Figma MCP Native
 
-### Layer 1: AI Image Generation (mcp-image / Nano Banana)
+### Why Figma MCP (not Puppeteer)
 
-Use mcp-image for generating creative visuals:
-- Release announcement backgrounds
-- Promo visuals and textures
-- Artwork extensions / variations
-- Portrait-style artist visuals (when reference images provided)
+| | Puppeteer | Figma MCP |
+|---|---|---|
+| Rendering | Headless Chrome screenshot | Figma vector rendering |
+| Output | Local PNG only | Live Figma file + PNG export |
+| Sharing | Files on disk | Shareable Figma link for client review |
+| Typography | Google Fonts via CDN | Figma native font rendering |
+| Iteration | Edit code, re-run script | Edit in Figma, re-export |
+| Multi-size | N script runs | All frames in one Figma page |
+
+### Core Workflow
+
+```
+1. Load artist profile → extract visual identity (colors, fonts, artwork URL)
+2. Select template type based on announcement
+3. For each platform size:
+   a. Inject artist data into template HTML ({{VARIABLE}} replacement)
+   b. Start local HTTP server (required — Figma cannot capture file:// URLs)
+   c. Call generate_figma_design → returns capture ID
+   d. Open capture URL in browser → wait for completion
+   e. Call get_screenshot → save PNG to assets/generated/[artist]/[release]/
+4. All frames land in the artist's Figma page
+5. Log to Airtable Campaigns
+```
+
+---
+
+## Template Selection
+
+| Template | When to Use | Key Variables |
+|---------|------------|---------------|
+| `refs/templates/release-card.html` | New single or EP/album release | ARTIST_NAME, RELEASE_TITLE, RELEASE_DATE, ARTWORK_URL, CTA_TEXT |
+| `refs/templates/tour-card.html` | Show announcement | ARTIST_NAME, VENUE, CITY, SHOW_DATE, TICKET_LINK, ARTIST_PHOTO_URL |
+| `refs/templates/playlist-card.html` | Playlist placement announcement | ARTIST_NAME, TRACK_TITLE, PLAYLIST_NAME, PLAYLIST_FOLLOWERS, ARTWORK_URL |
+| `refs/templates/promo-card.html` | Flexible — milestones, press hits, collabs | All standard variables; flexible layout |
+
+Each template is ratio-neutral — it uses CSS `aspect-ratio` rather than fixed pixel sizes, so the same HTML renders correctly at 1:1, 9:16, 16:9, and 1.91:1. Figma captures at whichever viewport you set.
+
+### Platform Size Presets
+
+| Platform | Ratio | Width | Height | Frame name |
+|----------|-------|-------|--------|-----------|
+| Instagram Feed | 1:1 | 1080 | 1080 | `ig-feed` |
+| Instagram Story / TikTok | 9:16 | 1080 | 1920 | `ig-story` |
+| YouTube Thumbnail / X Post | 16:9 | 1280 | 720 | `youtube-thumb` |
+| Facebook / OG / Press | 1.91:1 | 1200 | 630 | `og-press` |
+| Spotify Canvas | 9:16 | 720 | 1280 | `spotify-canvas` |
+
+---
+
+## Step-by-Step Execution
+
+### Step 1 — Load artist identity
+
+From `.agents/artists/[name].md`, extract:
+```
+PRIMARY_COLOR    = visual_identity.primary_color
+SECONDARY_COLOR  = visual_identity.secondary_color
+ACCENT_COLOR     = visual_identity.accent_color
+FONT_FAMILY      = visual_identity.font_display
+ARTWORK_URL      = [release artwork path or URL]
+ARTIST_NAME      = artist_name
+RELEASE_TITLE    = [from user input]
+RELEASE_DATE     = [from user input, formatted: "15 de marzo 2025"]
+CTA_TEXT         = [from user input or default "Disponible ahora"]
+```
+
+### Step 2 — Start local HTTP server
+
+```bash
+# From the skills/social-asset-gen/refs/templates/ directory:
+python3 -m http.server 8787 &
+SERVER_PID=$!
+
+# Verify it's running:
+lsof -i :8787
+```
+
+### Step 3 — For each platform size, generate one Figma frame
+
+For each size (ig-feed, ig-story, youtube-thumb, og-press):
+
+**3a. Generate capture ID and open capture URL**
+```
+tool: mcp__figma__generate_figma_design
+params: {
+  outputMode: "existingFile",
+  fileKey: "[artist-figma-file-key from .agents/integrations-config.md]"
+}
+```
+
+This returns a capture URL. Open it with the correct viewport:
+```bash
+# Example for 1080×1080 ig-feed:
+open "http://localhost:8787/release-card.html?WIDTH=1080&HEIGHT=1080&ARTIST_NAME=...#figmacapture=<id>&figmadelay=3000"
+```
+
+**CRITICAL:** Open tabs ONE AT A TIME. Background tab JS throttling causes captures to hang indefinitely.
+
+**3b. Poll until completed**
+```
+tool: mcp__figma__generate_figma_design
+params: { captureId: "<id>" }
+```
+Poll every 5 seconds. When `status: "completed"`, the frame is in Figma.
+
+**3c. Export as PNG**
+```
+tool: mcp__figma__get_screenshot
+params: {
+  fileKey: "[artist-figma-file-key]",
+  nodeId: "[returned node ID from capture]"
+}
+```
+Save the returned image to:
+`assets/generated/[artist-slug]/[release-slug]/[frame-name].png`
+
+### Step 4 — Stop server
+
+```bash
+kill $SERVER_PID
+# Or: kill $(lsof -i :8787 | grep LISTEN | awk '{print $2}')
+```
+
+### Step 5 — Verify and report
+
+List all generated files with dimensions. Log to Airtable Campaigns.
+
+---
+
+## Figma File Organization
+
+**Recommended structure:**
+- One Figma file per artist: `[Artist] — Social Assets`
+- One page per release: `[YYYY-MM-DD] — [Release Title]`
+- Frames named: `ig-feed`, `ig-story`, `youtube-thumb`, `og-press`, `spotify-canvas`
+
+Store the artist's Figma file key in `.agents/artists/[name].md` under `figma_file_key`.
+
+If no Figma file exists yet, use `outputMode: "newFile"` on the first capture — this creates a fresh file and returns a `fileKey` to store.
+
+---
+
+## Template Variable Injection
+
+All templates use `{{VARIABLE}}` placeholders. The batch script or manual process replaces these before serving:
+
+```javascript
+// In the HTTP server response or as URL query params:
+const data = {
+  ARTIST_NAME:    "Miranda Santizo",
+  RELEASE_TITLE:  "Consuelo",
+  RELEASE_DATE:   "15 de marzo 2025",
+  ARTWORK_URL:    "http://localhost:8787/artwork.jpg",
+  PRIMARY_COLOR:  "#C4402F",
+  SECONDARY_COLOR:"#1A1A2E",
+  ACCENT_COLOR:   "#F4A01C",
+  FONT_FAMILY:    "Bebas Neue",
+  CTA_TEXT:       "Disponible ahora"
+};
+
+let html = fs.readFileSync(templatePath, 'utf8');
+Object.entries(data).forEach(([k, v]) => {
+  html = html.replace(new RegExp(`\\{\\{${k}\\}\\}`, 'g'), v);
+});
+```
+
+For the Figma capture workflow, inject via URL query params (template reads them via `URLSearchParams`) or via a pre-processing step that writes a temp HTML file.
+
+---
+
+## Batch Generation (scripts/generate-assets.js)
+
+For generating all sizes at once, use the batch script:
+
+```bash
+node scripts/generate-assets.js \
+  --artist miranda-santizo \
+  --release "Consuelo" \
+  --release-date "2025-03-15" \
+  --artwork "assets/artwork/consuelo-cover.jpg" \
+  --template release-card \
+  --sizes all
+```
+
+The script handles:
+1. Loading the artist profile
+2. Starting the HTTP server
+3. Looping through all platform sizes sequentially (NOT parallel — Figma tab throttling)
+4. Capturing each size into Figma
+5. Exporting PNGs
+6. Stopping the server
+
+See `scripts/generate-assets.js` for full implementation.
+
+---
+
+## Fallback: mcp-image + AI Background
+
+If the artist has no artwork yet, generate a background with mcp-image first:
 
 **mcp-image prompt structure:**
 ```
-[Subject description] — [Style descriptor] — [Color palette from artist profile] — [Mood/atmosphere] — [Technical: high quality, 4k, no text]
+[Subject/scene description] — [Style: cinematic / minimal / bold] — [Color palette: {PRIMARY_COLOR} and {SECONDARY_COLOR}] — [Mood] — no text, no people, no logos, high resolution
 ```
 
 **Example:**
 ```
-Desert landscape at golden hour with dramatic storm clouds, dust and haze, warm amber and deep rust tones, cinematic wide shot, no text, no people, photorealistic — for a Regional Mexican artist promo background
+Abstract geometric shapes dissolving into light, minimal design, warm amber (#F4A01C) and deep navy (#1A1A2E), ethereal mood — no text, no people, photorealistic
 ```
 
-**Important:** Generate backgrounds and textures without text — all text is added in Layer 2.
-
-### Layer 2: HTML Template → Puppeteer Screenshot
-
-HTML/CSS templates define the exact layout for each asset type. Puppeteer renders them at exact pixel dimensions.
-
-**Template selection:**
-- New single announcement → `refs/templates/new-single.html`
-- Tour date announcement → `refs/templates/tour-date.html`
-- Playlist add announcement → `refs/templates/playlist-add.html`
-- Release announcement (album/EP) → `refs/templates/release-announcement.html`
-- Generic promotional → `refs/templates/generic-promo.html`
-
-**How to generate an asset using Puppeteer:**
-
-```javascript
-const puppeteer = require('puppeteer');
-const fs = require('fs');
-const path = require('path');
-
-async function generateAsset(templatePath, outputPath, width, height, data) {
-  let html = fs.readFileSync(templatePath, 'utf8');
-
-  // Inject artist data
-  Object.entries(data).forEach(([key, value]) => {
-    html = html.replace(new RegExp(`\\{\\{${key}\\}\\}`, 'g'), value);
-  });
-
-  const browser = await puppeteer.launch({ headless: 'new' });
-  const page = await browser.newPage();
-  await page.setViewport({ width, height, deviceScaleFactor: 2 }); // 2x for retina
-  await page.setContent(html, { waitUntil: 'networkidle0' });
-  await page.screenshot({ path: outputPath, type: 'png', fullPage: false });
-  await browser.close();
-
-  console.log(`Generated: ${outputPath}`);
-}
-```
-
-**Template variables injected:**
-```javascript
-const data = {
-  ARTIST_NAME: "Artist Name",
-  RELEASE_TITLE: "Track Title",
-  RELEASE_DATE: "March 15, 2025",
-  ARTWORK_URL: "/path/to/artwork.jpg",
-  PRIMARY_COLOR: "#C4402F",
-  SECONDARY_COLOR: "#1A1A2E",
-  ACCENT_COLOR: "#F4A01C",
-  FONT_FAMILY: "Bebas Neue",
-  CTA_TEXT: "Out Now — Listen Everywhere"
-};
-```
-
----
-
-## Platform Size Specs
-
-Load `refs/platform-sizes.md` for full specifications. Quick reference:
-
-| Platform | Format | Width | Height |
-|---------|--------|-------|--------|
-| Instagram Feed | Square | 1080 | 1080 |
-| Instagram Story | Vertical | 1080 | 1920 |
-| TikTok | Vertical | 1080 | 1920 |
-| YouTube Thumbnail | Landscape | 1280 | 720 |
-| X Post | Landscape | 1600 | 900 |
-| Spotify Canvas | Vertical | 720 | 1280 |
-| Facebook Post | Landscape | 1200 | 630 |
-| Press / OG Image | Landscape | 1200 | 630 |
-
----
-
-## Asset Generation Workflows
-
-### Workflow 1: New Single Release Package
-
-**Outputs:** Instagram Feed, Instagram Story, TikTok, X Post, YouTube Thumbnail
-
-**Steps:**
-1. Load artist profile → extract colors, fonts, artwork URL
-2. Generate AI background (if no existing artwork): mcp-image call
-3. Select template: `new-single.html`
-4. For each platform size:
-   - Set viewport dimensions
-   - Inject artist data + artwork
-   - Screenshot to `assets/generated/[artist]-[title]-[platform].png`
-5. Return file list
-
-**Output folder:** `assets/generated/[artist]-[release-title]/`
-
-### Workflow 2: Tour Date Announcement
-
-**Outputs:** Instagram Feed, Instagram Story, TikTok, Facebook
-
-**Steps:**
-1. Load artist profile + show data from Airtable Shows
-2. Select template: `tour-date.html`
-3. Inject: artist name, venue, city, date, ticket link, artist photo
-4. Generate per platform size
-
-### Workflow 3: Playlist Add Announcement
-
-**Outputs:** Instagram Story, Instagram Feed, X Post
-
-**Template:** `playlist-add.html`
-**Variables:** PLAYLIST_NAME, PLAYLIST_FOLLOWERS, TRACK_TITLE, ARTIST_NAME, ARTWORK_URL
-
-### Workflow 4: Spotify Canvas
-
-**Output:** 720×1280 MP4 (video) or PNG
-
-For static Canvas: use `refs/platform-sizes.md` spec; generate at 720×1280.
-For animated Canvas: requires video editing tool (outside this skill's scope — flag to team).
-
----
-
-## Template Guide
-
-Each template in `refs/templates/` is designed for a specific use case. Choose based on the announcement type:
-
-| Template | When to Use | Key Variables |
-|---------|------------|---------------|
-| `new-single.html` | Single track release — debut or new release | ARTIST_NAME, RELEASE_TITLE, RELEASE_DATE, ARTWORK_URL, CTA_TEXT |
-| `release-announcement.html` | EP or album release — multi-track project | ARTIST_NAME, RELEASE_TITLE, RELEASE_DATE, ARTWORK_URL, TRACK_COUNT, CTA_TEXT |
-| `tour-date.html` | Show announcement — single or multi-date | ARTIST_NAME, VENUE, CITY, SHOW_DATE, TICKET_LINK, ARTIST_PHOTO_URL |
-| `playlist-add.html` | Playlist placement announcement | ARTIST_NAME, TRACK_TITLE, PLAYLIST_NAME, PLAYLIST_FOLLOWERS, ARTWORK_URL |
-| `generic-promo.html` | Flexible — milestones, press hits, collabs, any promo moment | All standard variables; flexible layout |
-
-**Visual identity → template variable mapping:**
-From the artist profile `.agents/artists/[name].md`, map fields to template variables:
-
-```
-visual_identity.primary_color    → {{PRIMARY_COLOR}}
-visual_identity.secondary_color  → {{SECONDARY_COLOR}}
-visual_identity.accent_color     → {{ACCENT_COLOR}}
-visual_identity.font_display     → {{FONT_FAMILY}}
-artwork_url                      → {{ARTWORK_URL}}
-artist_name                      → {{ARTIST_NAME}}
-```
-
-If font is a Google Font, the template's `<head>` loads it via Google Fonts CDN — confirm internet connection is available when Puppeteer renders, or pre-embed the font as base64.
-
----
-
-## Puppeteer Troubleshooting
-
-Common issues and fixes:
-
-**"Chrome not found" or "Failed to launch browser":**
-```bash
-# Reinstall Puppeteer with bundled Chromium
-npm install puppeteer
-# Or specify Chrome path explicitly:
-const browser = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
-```
-
-**"Screenshot is blank or white":**
-- Increase wait time: change `waitUntil: 'networkidle0'` to `waitUntil: 'networkidle2'` or add a manual delay:
-  ```javascript
-  await new Promise(resolve => setTimeout(resolve, 2000));
-  ```
-- Check if external images (artwork URLs) are loading — use local file paths instead:
-  ```javascript
-  html = html.replace('{{ARTWORK_URL}}', `file://${path.resolve('./assets/artwork.jpg')}`);
-  ```
-
-**"Font not rendering correctly":**
-- If using Google Fonts: ensure Puppeteer has network access, or embed font as local file
-- Add `await page.waitForNetworkIdle()` before taking screenshot
-
-**"Output is blurry":**
-- `deviceScaleFactor: 2` is set for retina — if output looks too large, set to `1`
-- Check that viewport matches the target dimensions exactly
-
-**"Script runs but no file appears":**
-- Check that `assets/generated/` directory exists: `mkdir -p assets/generated/[artist]/[release]/`
-- Check file path in `outputPath` — must be absolute or relative to script directory
-
-**Node.js version issues:**
-- Requires Node.js 18+ for current Puppeteer versions
-- Check: `node --version`
+Save the generated image to `assets/generated/[artist]/[release]/bg.png`, then use it as `ARTWORK_URL` in the template.
 
 ---
 
@@ -240,14 +254,12 @@ const browser = await puppeteer.launch({ executablePath: '/Applications/Google C
 
 ```
 assets/generated/
-└── [artist-name]/
-    └── [release-title]-[YYYY-MM-DD]/
+└── [artist-slug]/
+    └── [release-slug]-YYYY-MM-DD/
         ├── ig-feed.png           (1080×1080)
         ├── ig-story.png          (1080×1920)
-        ├── tiktok.png            (1080×1920)
         ├── youtube-thumb.png     (1280×720)
-        ├── x-post.png            (1600×900)
-        ├── facebook.png          (1200×630)
+        ├── og-press.png          (1200×630)
         └── spotify-canvas.png    (720×1280)
 ```
 
@@ -255,8 +267,8 @@ assets/generated/
 
 ## Airtable Integration
 
-**Reads:** Roster (visual identity — colors, fonts), Releases (release title, date, artwork), Shows (tour date details for tour announcement assets)
-**Writes:** Campaigns (log asset generation: which sizes, which template, date generated)
+**Reads:** Artistas (visual identity — colors, fonts), Releases (release title, date, artwork), Shows (for tour card details)
+**Writes:** Proyectos (log asset generation batch: which sizes, template used, Figma file key, date generated)
 
 ---
 
@@ -265,21 +277,30 @@ assets/generated/
 ```
 Social Assets Generated: [Release Title] — [Artist]
 Date: [date]
+Figma file: [figma.com/file/KEY/Artist-Social-Assets?node-id=...]
 
 FILES
 ✅ ig-feed.png — 1080×1080
 ✅ ig-story.png — 1080×1920
-✅ tiktok.png — 1080×1920
 ✅ youtube-thumb.png — 1280×720
-✅ x-post.png — 1600×900
-✅ facebook.png — 1200×630
-⏳ spotify-canvas.png — manual step needed (animated)
+✅ og-press.png — 1200×630
+⏳ spotify-canvas.png — generate separately if needed
 
 Location: assets/generated/[artist]/[release]/
-
-Template used: [template name]
+Template: [template name]
 AI background: [generated / not used]
 ```
+
+---
+
+## Known Gotchas
+
+| Problem | Cause | Fix |
+|---------|-------|-----|
+| Capture stays `pending` | Tab opened in background while others had focus | Generate fresh capture ID; open as the only active tab |
+| Blank frame in Figma | `file://` URL or missing capture script in HTML | Use `http://localhost:8787/...` only |
+| Wrong dimensions | Viewport not set correctly | Verify `?WIDTH=X&HEIGHT=Y` params or script viewport setting |
+| Font not rendering | Google Font CDN request timing | Add `figmadelay=5000` instead of 3000; or embed font as base64 |
 
 ---
 
@@ -287,5 +308,6 @@ AI background: [generated / not used]
 
 - **visual-identity**: defines the colors, fonts, and visual direction used in templates
 - **social-content**: writes the copy/captions that pair with these assets
-- **content-calendar**: schedules when these assets will be posted
+- **content-calendar**: schedules when assets will be posted
 - **release-marketing**: coordinates the asset package with the release campaign
+- **ad-creative-music**: uses generated assets as starting points for paid ad visuals

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Required for Figma MCP capture -->
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: var(--p, #1DB954);
+    --secondary: var(--s, #121212);
+    --accent: var(--a, #1DB954);
+    --font-display: var(--fd, 'Bebas Neue'), Impact, sans-serif;
+    --font-body: var(--fb, 'Inter'), Arial, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--secondary);
+    font-family: var(--font-body);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.12;
+    filter: blur(20px);
+    transform: scale(1.05);
+  }
+
+  .glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(29,185,84,0.18) 0%,
+      transparent 70%
+    );
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 6vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5vh;
+  }
+
+  .badge {
+    background: var(--accent);
+    color: var(--secondary);
+    font-size: clamp(9px, 1.8vw, 14px);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.4em 1.4em;
+    border-radius: 100px;
+  }
+
+  .artwork {
+    width: min(45vw, 45vh);
+    height: min(45vw, 45vh);
+    object-fit: cover;
+    border-radius: clamp(4px, 1vw, 10px);
+    box-shadow: 0 2vh 6vh rgba(0,0,0,0.6);
+  }
+
+  .track-title {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 9vw, 80px);
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+  }
+
+  .artist-name {
+    font-size: clamp(12px, 2.5vw, 20px);
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.08em;
+  }
+
+  .on-playlist {
+    font-size: clamp(10px, 2vw, 16px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .playlist-name {
+    font-family: var(--font-display);
+    font-size: clamp(18px, 6vw, 52px);
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .followers {
+    font-size: clamp(10px, 1.8vw, 15px);
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+  <img class="bg" id="bg-img" src="" alt="" onerror="this.style.display='none'">
+  <div class="glow"></div>
+
+  <div class="content">
+    <div class="badge">Ahora en playlist</div>
+    <img class="artwork" id="artwork-img" src="" alt="">
+    <div class="track-title" id="track-title">CANCIÓN</div>
+    <div class="artist-name" id="artist-name">Artista</div>
+    <div class="on-playlist">Añadida a</div>
+    <div class="playlist-name" id="playlist-name">Playlist</div>
+    <div class="followers" id="followers"></div>
+  </div>
+
+  <script>
+    const p = new URLSearchParams(location.search);
+    const get = (key, fallback) => p.get(key) || fallback;
+
+    const r = document.documentElement;
+    if (p.get('PRIMARY_COLOR'))   r.style.setProperty('--p', p.get('PRIMARY_COLOR'));
+    if (p.get('SECONDARY_COLOR')) r.style.setProperty('--s', p.get('SECONDARY_COLOR'));
+    if (p.get('ACCENT_COLOR'))    r.style.setProperty('--a', p.get('ACCENT_COLOR'));
+    if (p.get('FONT_FAMILY'))     r.style.setProperty('--fd', `'${p.get('FONT_FAMILY')}'`);
+
+    document.getElementById('track-title').textContent  = get('TRACK_TITLE',       '{{TRACK_TITLE}}');
+    document.getElementById('artist-name').textContent  = get('ARTIST_NAME',       '{{ARTIST_NAME}}');
+    document.getElementById('playlist-name').textContent = get('PLAYLIST_NAME',    '{{PLAYLIST_NAME}}');
+
+    const followers = get('PLAYLIST_FOLLOWERS', '');
+    if (followers) {
+      document.getElementById('followers').textContent = `${Number(followers).toLocaleString()} seguidores`;
+    }
+
+    const artwork = get('ARTWORK_URL', '{{ARTWORK_URL}}');
+    if (artwork) {
+      document.getElementById('artwork-img').src = artwork;
+      document.getElementById('bg-img').src = artwork;
+    }
+  </script>
+</body>
+</html>
