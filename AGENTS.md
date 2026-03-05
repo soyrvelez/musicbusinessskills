@@ -24,6 +24,11 @@ This file follows the AGENTS.md spec. It tells AI agents which skills are availa
 
 ## Phase 1 — Artist Management
 
+### artist-vision
+**Description:** Vision-to-roadmap backwards planning for artists. Use when the user states an ambitious goal for an artist and wants a concrete path to achieve it. Works with sparse artist data — even a name and genre is enough to start. Produces: vision classification, real-world gap analysis, backwards milestone roadmap, enriched artist narrative, and top 3 immediate priorities. Trigger phrases: "this artist should play Coachella", "I want [artist] to collaborate with [superstar]", "where should [artist] be in 3 years", "map out the path to [milestone]", "what would it take for [artist] to [goal]", "vision planning", "backwards plan from [goal]", "roadmap to [goal]". See also: artist-profile, release-strategy, workflow-orchestrator.
+**File:** `skills/artist-vision/SKILL.md`
+**Refs:** `skills/artist-vision/refs/`
+
 ### artist-profile
 **Description:** Create and maintain structured artist profiles. Use when onboarding a new artist, updating artist information, or building context for other skills. Writes to Airtable Roster table and `.agents/artists/`. Trigger phrases: "create artist profile", "update artist info", "add artist to roster", "artist bio."
 **File:** `skills/artist-profile/SKILL.md`

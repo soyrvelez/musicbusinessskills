@@ -28,6 +28,7 @@ Tracks skill versions and change history.
 
 | Skill | Version | Status | Last Updated |
 |-------|---------|--------|-------------|
+| artist-vision | 1.0.0 | Stable | 2026-03-05 |
 | artist-profile | 1.0.0 | Stable | 2026-03-03 |
 | release-planning | 1.1.0 | Stable | 2026-03-04 |
 | royalty-tracking | 1.0.0 | Stable | 2026-03-03 |
